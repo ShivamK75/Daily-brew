@@ -1,0 +1,22 @@
+{# Offer banner from config/offer.json. The server only renders it while the offer is live; static/offer.js checks
+   the same start/end again in the browser, so a page left open past the end date hides the banner on its own. #}
+{% if offer %}
+<aside class="offer" id="offer" role="region" aria-label="Current offer"
+       data-start="{{ offer.start_dt.isoformat() }}" data-end="{{ offer.end_dt.isoformat() }}"
+       {% if preview %}data-now="{{ preview }}T12:00:00+05:30"{% endif %}>
+  <span class="offer-tag">Offer</span>
+  <!-- the text slides through the banner (two copies so the loop is seamless; the second is hidden from screen readers) -->
+  <div class="offer-scroll">
+    <div class="offer-track">
+      {% for n in range(2) %}<p{% if n %} aria-hidden="true"{% endif %}><b>{{ offer.headline }}</b> <span>{{ offer.detail }}</span><i aria-hidden="true">✦</i></p>{% endfor %}
+    </div>
+  </div>
+  {% if offer.code %}
+  <button type="button" class="offer-code" data-code="{{ offer.code }}" aria-label="Copy code {{ offer.code }}">
+    <span class="oc-text">{{ offer.code }}</span><span class="oc-done" aria-hidden="true">Copied ✓</span>
+  </button>
+  {% endif %}
+  <small class="offer-ends">Ends {{ offer.end_dt.strftime('%d %b') }}</small>
+</aside>
+{% endif %}
+{% if preview %}<p class="preview-note">Previewing as of <b>{{ preview }}</b>. The offer banner is {{ 'showing' if offer else 'hidden' }} on that date. <a href="{{ request.path }}">Back to today</a></p>{% endif %}

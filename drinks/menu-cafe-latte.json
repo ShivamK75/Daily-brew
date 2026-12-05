@@ -1,0 +1,85 @@
+{
+  "id": "menu-café-latte",
+  "benefits": [
+    {
+      "title": "Mild and creamy",
+      "text": "More steamed milk and a thin layer of foam make this our gentlest espresso drink."
+    },
+    {
+      "title": "Make it yours",
+      "text": "Add hazelnut or vanilla syrup for ₹30, or ask for oat milk."
+    },
+    {
+      "title": "A big, comforting cup",
+      "text": "A 300 ml cup to sip slowly through the morning."
+    }
+  ],
+  "ingredients": [
+    "Double shot of 100% arabica espresso",
+    "Steamed milk with a thin layer of foam",
+    "Optional: hazelnut or vanilla syrup (₹30)"
+  ],
+  "ingredients_note": "Contains dairy (oat milk on request). Vegetarian.",
+  "facts": [
+    {
+      "label": "Shots",
+      "value": "Double"
+    },
+    {
+      "label": "Add-ons",
+      "value": "Hazelnut or vanilla syrup, ₹30"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Pull the shots",
+      "text": "A fresh double shot goes into a 300 ml cup."
+    },
+    {
+      "title": "Steam the milk",
+      "text": "Milk is steamed until silky, with only a little foam."
+    },
+    {
+      "title": "Pour it in",
+      "text": "We pour the milk over the espresso and finish with a thin layer of foam."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Latte or cappuccino?",
+      "a": "A latte has more milk and less foam, so it's milder and creamier."
+    },
+    {
+      "q": "Which syrups can I add?",
+      "a": "Hazelnut or vanilla, for ₹30."
+    },
+    {
+      "q": "Can I get it iced?",
+      "a": "Yes, order our Iced Latte."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Ritika A.",
+      "city": "Gurugram",
+      "stars": 5,
+      "date": "2026-11-19",
+      "text": "Smooth and creamy, the hazelnut syrup version is my favourite."
+    },
+    {
+      "name": "Manish G.",
+      "city": "Lucknow",
+      "stars": 4,
+      "date": "2026-11-05",
+      "text": "Good mild latte. Perfect for people who don't like strong coffee."
+    },
+    {
+      "name": "Sara F.",
+      "city": "Mumbai",
+      "stars": 5,
+      "date": "2026-10-22",
+      "text": "Big cup, lovely texture. Arrived nice and hot."
+    }
+  ]
+}

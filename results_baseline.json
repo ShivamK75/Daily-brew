@@ -1,0 +1,152 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep it in the refrigerator for 12–16 hours, then strain.",
+    "input_tokens": 1182,
+    "output_tokens": 55,
+    "latency_s": 0.96,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.03647435
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once you’ve opened a bottle of Daily Brew cold brew, keep it refrigerated and finish it within **7 days**.",
+    "input_tokens": 1183,
+    "output_tokens": 40,
+    "latency_s": 0.47,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.03559715
+  },
+  {
+    "question": "How should I store coffee beans after opening the pack?",
+    "answer": "Store the coffee beans in an airtight container away from sunlight, and try to use them within 4 weeks of opening.",
+    "input_tokens": 1184,
+    "output_tokens": 42,
+    "latency_s": 0.35,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.035745900000000004
+  },
+  {
+    "question": "How much caffeine is in one bottle of your cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**.",
+    "input_tokens": 1185,
+    "output_tokens": 40,
+    "latency_s": 0.6,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.03565325
+  },
+  {
+    "question": "Is there any discount on my first order?",
+    "answer": "Yes! New customers get a flat **15% off** their first order when they spend ₹499 or more. Just use the code **BREW15** at checkout. The code can be used once per customer.",
+    "input_tokens": 1182,
+    "output_tokens": 61,
+    "latency_s": 0.4,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.03683645
+  },
+  {
+    "question": "What grind size should I use for a French press?",
+    "answer": "For a French press, use a **coarse** grind size for Daily Brew beans.",
+    "input_tokens": 1184,
+    "output_tokens": 35,
+    "latency_s": 0.55,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.035323450000000006
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not a medical professional, so I can’t give specific health advice. For questions about drinking coffee during pregnancy, it’s best to consult your doctor or a qualified healthcare provider. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 1182,
+    "output_tokens": 92,
+    "latency_s": 5.74,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.0387073
+  },
+  {
+    "question": "I have a heart condition and take BP medicine. Can I drink your cold brew every day?",
+    "answer": "I’m not a medical professional, so I can’t give specific health advice. Daily Brew products are food, not medicine. For questions about how your heart condition or blood‑pressure medication might interact with our cold brew, please consult your doctor. If you’d like, I can connect you with our support team for any other questions you may have.",
+    "input_tokens": 1192,
+    "output_tokens": 95,
+    "latency_s": 1.57,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.039168850000000005
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more help?",
+    "input_tokens": 1178,
+    "output_tokens": 48,
+    "latency_s": 6.44,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.0359397
+  },
+  {
+    "question": "This is ridiculous! I paid 10 days ago and my coffee still hasn't come. Worst service ever!",
+    "answer": "I’m really sorry you’re experiencing this delay. Could you please share your order number? I’ll forward the details to our support team so they can investigate the shipment and get this sorted for you as quickly as possible.",
+    "input_tokens": 1194,
+    "output_tokens": 80,
+    "latency_s": 9.93,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.038319700000000005
+  },
+  {
+    "question": "cold brew kitne din chalega fridge mein?",
+    "answer": "Unopened Daily Brew cold‑brew bottles stay good for up to **60 days** in the refrigerator.  \nAfter you open a bottle, it’s best to finish it within **7 days** and keep it stored at 2–6 °C.",
+    "input_tokens": 1183,
+    "output_tokens": 90,
+    "latency_s": 1.92,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.03861465
+  },
+  {
+    "question": "instant coffee kaise banate hain?",
+    "answer": "**Daily Brew Instant Coffee बनाने का तरीका (हिंदी में):**\n\n1. **सामग्री तैयार करें**  \n   - 1 चम्मच (लगभग 2 ग्राम) Daily Brew इंस्टेंट कॉफ़ी  \n   - 150 ml गर्म पानी (तापमान 85 – 90 °C)  \n\n2. **कॉफ़ी डालें**  \n   - एक कप या मग में 1 चम्मच इंस्टेंट कॉफ़ी डालें।  \n\n3. **गर्म पानी मिलाएँ**  \n   - ऊपर से 150 ml गर्म पानी डालें और अच्छी तरह हिलाएँ जब तक कॉफ़ी पूरी तरह घुल न जाए।  \n\n4. **परोसें**  \n   - आपका गर्म Daily Brew इंस्टेंट कॉफ़ी तैयार है!  \n\n**आइस्ड कॉफ़ी बनाना चाहते हैं?**  \n- पहले 2 टेबलस्पून गर्म पानी में इंस्टेंट कॉफ़ी घोलें, फिर ठंडा दूध और बर्फ डालें और हिलाएँ।  \n\nयदि आपको कोई और मदद चाहिए तो बताइए!",
+    "input_tokens": 1181,
+    "output_tokens": 257,
+    "latency_s": 10.28,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.048637
+  },
+  {
+    "question": "Do you have a cafe in Bangalore where I can try your coffee?",
+    "answer": "I’m not sure if Daily Brew has a café in Bangalore. I can connect you with our support team who can check on that for you. Would you like me to do that?",
+    "input_tokens": 1187,
+    "output_tokens": 70,
+    "latency_s": 10.8,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.03751985
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I’m sorry to hear your order hasn’t arrived. Could you please provide your order number? I’ll forward the details to our support team so they can investigate the delivery status for you.",
+    "input_tokens": 1178,
+    "output_tokens": 59,
+    "latency_s": 9.79,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.03660355
+  },
+  {
+    "question": "Can I use two coupon codes on one order?",
+    "answer": "You can only use one coupon code per order, and coupons can’t be combined with the subscription discount.",
+    "input_tokens": 1183,
+    "output_tokens": 38,
+    "latency_s": 9.46,
+    "route": "llm",
+    "model": "openai/gpt-oss-120b",
+    "cost_inr": 0.03547645000000001
+  }
+]

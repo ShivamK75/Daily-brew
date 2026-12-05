@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{# One template for every product and café drink. Content comes from products/<slug>.json, or for drinks
+   from menu.py + drinks/<id>.json (catalog.drink_page). #}
+{% block title %}{{ p.name }}{% endblock %}
+{% block body_class %}page-product{% endblock %}
+
+{% macro stars(n) %}<span class="pd-stars" aria-label="{{ n }} out of 5 stars">{% for i in range(1, 6) %}<i class="{{ 'on' if i <= n + 0.25 else ('half' if i <= n + 0.75 else '') }}">★</i>{% endfor %}</span>{% endmacro %}
+{% macro inr(v) %}₹{{ '{:,}'.format(v) }}{% endmacro %}
+
+{% block content %}
+{% include "_offer_banner.html" %}
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ url_for('shop') }}">Shop</a><span aria-hidden="true">/</span>
+  {% if p.crumb %}<a href="{{ url_for('shop', cat=p.crumb.cat) }}">{{ p.crumb.name }}</a><span aria-hidden="true">/</span>{% endif %}<span>{{ p.name }}</span></nav>
+
+<section class="pd-hero">
+  <div class="pd-media">
+    <img src="{{ url_for('static', filename=p.image.src) }}" alt="{{ p.image.alt }}" style="object-position: {{ p.image.focus or 'center' }}" width="600" height="900">
+    {% if p.discount_pct %}<span class="pd-badge">{{ p.discount_pct }}% off</span>{% elif p.badge %}<span class="pd-badge">{{ p.badge }}</span>{% endif %}
+  </div>
+
+  <div class="pd-info">
+    <p class="eyebrow">{{ p.pack }}</p>
+    <h1 class="pd-name">{{ p.name }}</h1>
+    {% if p.rating %}<a class="pd-rating" href="#reviews">{{ stars(p.rating) }} <b>{{ p.rating }}</b> <span>({{ p.rating_count }} review{{ 's' if p.rating_count != 1 }})</span></a>{% endif %}
+    <p class="pd-tagline">{{ p.tagline }}</p>
+
+    <div class="pd-price">
+      <b>{{ inr(p.price) }}</b>
+      {% if p.mrp %}<s>MRP {{ inr(p.mrp) }}</s><span class="pd-save">Save {{ inr(p.mrp - p.price) }}</span>{% endif %}
+    </div>
+    <p class="pd-tax">Inclusive of all taxes</p>
+    {% if offer and offer.percent_off %}
+      {% if p.price >= (offer.min_order or 0) %}
+      <p class="pd-offer-price">{{ inr((p.price * (100 - offer.percent_off) / 100) | round | int) }} on your first order with <b>{{ offer.code }}</b></p>
+      {% else %}
+      <p class="pd-offer-price">{{ offer.percent_off }}% off your first order of {{ inr(offer.min_order) }}+ with <b>{{ offer.code }}</b></p>
+      {% endif %}
+    {% endif %}
+
+    {% if p.highlights %}<ul class="pd-chips">{% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}</ul>{% endif %}
+
+    <button class="login-btn pd-add add-cart" type="button" data-id="{{ p.slug }}" data-name="{{ p.name.replace('Daily Brew ', '') }}"
+            data-price="{{ p.price }}" data-img="{{ url_for('static', filename=p.image.src) }}">
+      <span class="add-label">Add to cart · {{ inr(p.price) }}</span><span class="added-label" aria-hidden="true">Added to cart ✓</span>
+    </button>
+    <ul class="pd-ship">
+      <li>Free delivery above ₹499</li>
+      <li>Delivered in a few minutes</li>
+      <li>Pay cash on delivery</li>
+    </ul>
+  </div>
+</section>
+
+{% if p.about %}
+<section class="pd-section" data-anim="rise">
+  <h2 class="pd-h2">About this drink</h2>
+  <p class="pd-about">{{ p.about }}</p>
+</section>
+{% endif %}
+
+<!-- benefits -->
+<section class="pd-section" data-anim="rise">
+  <h2 class="pd-h2">Why you'll love it</h2>
+  <div class="pd-benefits">
+    {% for b in p.benefits %}
+    <article class="pd-benefit"><span class="pd-num">{{ loop.index }}</span><h3>{{ b.title }}</h3><p>{{ b.text }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ingredients + facts -->
+<section class="pd-section pd-two" data-anim="rise">
+  <div>
+    <h2 class="pd-h2">Ingredients</h2>
+    <ul class="pd-ingredients">{% for i in p.ingredients %}<li>{{ i }}</li>{% endfor %}</ul>
+    {% if p.ingredients_note %}<p class="pd-note">{{ p.ingredients_note }}</p>{% endif %}
+  </div>
+  {% if p.facts %}
+  <div>
+    <h2 class="pd-h2">Good to know</h2>
+    <dl class="pd-facts">{% for f in p.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl>
+  </div>
+  {% endif %}
+</section>
+
+<!-- how to serve -->
+<section class="pd-section" data-anim="rise">
+  <h2 class="pd-h2">{{ p.serve_title or 'How to serve' }}</h2>
+  <ol class="pd-serve">
+    {% for s in p.how_to_serve %}<li><b>{{ s.title }}</b><span>{{ s.text }}</span></li>{% endfor %}
+  </ol>
+</section>
+
+<!-- FAQs -->
+<section class="pd-section" data-anim="rise">
+  <h2 class="pd-h2">Questions, answered</h2>
+  <div class="pd-faqs">
+    {% for f in p.faqs %}
+    <details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- reviews -->
+<section class="pd-section" id="reviews" data-anim="rise">
+  <h2 class="pd-h2">Customer reviews</h2>
+  {% if p.reviews %}
+  <div class="pd-reviews">
+    <div class="pd-score">
+      <b>{{ p.rating }}</b>{{ stars(p.rating) }}
+      <small>Based on {{ p.rating_count }} review{{ 's' if p.rating_count != 1 }}</small>
+      <ul class="pd-bars">
+        {% for s, n in p.rating_bars %}
+        <li><span>{{ s }}★</span><i><em style="width: {{ (n / p.rating_count * 100) | round | int }}%"></em></i><span>{{ n }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="pd-review-list">
+      {% for r in p.reviews %}
+      <article class="pd-review">
+        <header>{{ stars(r.stars) }}<b>{{ r.name }}</b><span>{{ r.city }}</span>{% if r.date %}<time datetime="{{ r.date }}">{{ r.date }}</time>{% endif %}</header>
+        <p>{{ r.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <p class="muted">No reviews yet.</p>
+  {% endif %}
+</section>
+
+{% if others %}
+<section class="pd-section pd-more">
+  <h2 class="pd-h2">You may also like</h2>
+  <div class="pd-more-row">
+    {% for o in others %}
+    <a class="pd-more-card" href="{{ url_for('product', slug=o.slug) }}">
+      <img src="{{ url_for('static', filename=o.image.src) }}" alt="" style="object-position: {{ o.image.focus or 'center' }}" loading="lazy">
+      <span><b>{{ o.name.replace('Daily Brew ', '') }}</b><small>{{ o.pack }} · {{ inr(o.price) }}</small></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='offer.js') }}"></script>{% endblock %}

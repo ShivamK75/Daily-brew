@@ -1,0 +1,85 @@
+{
+  "id": "menu-classic-cold-brew",
+  "benefits": [
+    {
+      "title": "Smooth, never bitter",
+      "text": "Coarse-ground arabica steeps in cold water for up to 16 hours, which brings out the chocolatey notes and leaves the bitterness behind."
+    },
+    {
+      "title": "A big, cold glass",
+      "text": "350 ml over ice: refreshing on a hot day and strong enough for a long one."
+    },
+    {
+      "title": "Just coffee and water",
+      "text": "No sugar, no dairy. Add milk or cream if you'd like it creamier."
+    }
+  ],
+  "ingredients": [
+    "Filtered water",
+    "100% arabica coffee (medium roast, Chikmagalur)",
+    "Ice"
+  ],
+  "ingredients_note": "No added sugar, no dairy. Vegan. Milk or cream on request.",
+  "facts": [
+    {
+      "label": "Caffeine",
+      "value": "About 150 mg"
+    },
+    {
+      "label": "Steep time",
+      "value": "Up to 16 hours"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Steep overnight",
+      "text": "Coarse-ground coffee steeps in cold water for up to 16 hours."
+    },
+    {
+      "title": "Filter",
+      "text": "We filter it slowly so it's clean and smooth."
+    },
+    {
+      "title": "Pour over ice",
+      "text": "Served in a 350 ml glass over ice, with milk or cream if you ask."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How is this different from the bottles?",
+      "a": "It's the same cold brew, served fresh in a glass over ice at the café. The bottles are a 200 ml × 6 pack for your fridge."
+    },
+    {
+      "q": "How much caffeine is in it?",
+      "a": "About 150 mg."
+    },
+    {
+      "q": "Is it sweetened?",
+      "a": "No. It's naturally smooth, but you can ask for syrup."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Kabir T.",
+      "city": "Mumbai",
+      "stars": 5,
+      "date": "2026-11-21",
+      "text": "Super smooth, zero bitterness. Perfect on a hot afternoon."
+    },
+    {
+      "name": "Divya P.",
+      "city": "Hyderabad",
+      "stars": 5,
+      "date": "2026-11-07",
+      "text": "I drink it black. It's the smoothest cold coffee I've had."
+    },
+    {
+      "name": "Nikhil S.",
+      "city": "Goa",
+      "stars": 4,
+      "date": "2026-10-24",
+      "text": "Very good. Added a splash of milk and it was even better."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "classic-cold-brew",
+  "name": "Daily Brew Classic Cold Brew",
+  "pack": "200 ml × 6 pack",
+  "tagline": "Steeped for 16 hours. Smooth, bold and never bitter.",
+  "price": 540,
+  "mrp": 600,
+  "image": {
+    "src": "img/products/classic-cold-brew.jpg",
+    "alt": "A glass of Daily Brew cold brew with cream swirling through it",
+    "focus": "50% 62%"
+  },
+  "highlights": ["100% arabica", "No added sugar", "About 150 mg caffeine a bottle"],
+  "benefits": [
+    {"title": "Smooth, never bitter", "text": "Cold water and a slow 16-hour steep pull out the chocolatey notes of the coffee and leave the harsh, bitter ones behind."},
+    {"title": "Ready when you are", "text": "No grinder, no filter, no waiting. Shake the bottle, pour over ice and you have a café-style coffee in ten seconds."},
+    {"title": "Nothing you can't pronounce", "text": "Just filtered water and 100% arabica from Chikmagalur. No sugar, no preservatives, no dairy."}
+  ],
+  "ingredients": ["Filtered water", "100% arabica coffee (medium roast, Chikmagalur)"],
+  "ingredients_note": "No added sugar, no preservatives, no dairy. Vegan.",
+  "facts": [
+    {"label": "Caffeine", "value": "About 150 mg per 200 ml bottle"},
+    {"label": "Shelf life", "value": "60 days unopened, in the fridge"},
+    {"label": "After opening", "value": "Finish within 7 days"},
+    {"label": "Storage", "value": "Refrigerate at 2–6°C. Do not freeze."}
+  ],
+  "how_to_serve": [
+    {"title": "Over ice", "text": "Shake the bottle well, pour over a glass full of ice and drink it straight."},
+    {"title": "Cold brew latte", "text": "Mix 1:1 with cold milk (dairy or oat) for a creamy latte."},
+    {"title": "Sweeten it your way", "text": "Add a spoon of honey or jaggery syrup if you like it sweet. It dissolves easily in cold coffee."}
+  ],
+  "faqs": [
+    {"q": "How long does a bottle last?", "a": "Unopened bottles last 60 days in the fridge; check the best-before date on the cap. Once opened, finish it within 7 days."},
+    {"q": "Is it sweetened?", "a": "No. It has no added sugar. It tastes naturally smooth, so many people drink it black, but you can sweeten it to taste."},
+    {"q": "How much caffeine is in one bottle?", "a": "About 150 mg per 200 ml bottle, a little more than a regular cup of filter coffee."},
+    {"q": "Can I freeze it?", "a": "Please don't. The glass bottles can crack in the freezer. Keep them in the fridge at 2–6°C."}
+  ],
+  "reviews": [
+    {"name": "Karan M.", "city": "Delhi", "stars": 5, "date": "2026-11-14", "text": "This cold brew is so smooth I've stopped going to the café. I drink it black over ice every morning."},
+    {"name": "Sneha P.", "city": "Pune", "stars": 5, "date": "2026-11-02", "text": "Finally a cold brew without a sour aftertaste. The 6-pack lasts me exactly a week."},
+    {"name": "Arjun R.", "city": "Bengaluru", "stars": 4, "date": "2026-10-21", "text": "Great taste and strong enough to wake me up. I'd love a bigger bottle size."},
+    {"name": "Fatima K.", "city": "Hyderabad", "stars": 5, "date": "2026-10-09", "text": "Mixed 1:1 with oat milk it tastes like a proper café latte. No sugar needed."}
+  ]
+}

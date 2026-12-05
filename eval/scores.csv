@@ -1,0 +1,16 @@
+id,question,baseline_good,mine_good,notes
+1,How do I make cold brew at home?,Y,Y,"Draft by Claude vs expected.md - please review. Both: 1:8 coarse, fridge 12-16 h, strain."
+2,How long does the cold brew last after opening?,Y,Y,Draft by Claude vs expected.md - please review. Both: 7 days after opening. Mine also gives 2-6 C.
+3,How should I store coffee beans after opening the pack?,Y,Y,"Draft by Claude vs expected.md - please review. Both: airtight, away from sunlight, 4 weeks."
+4,How much caffeine is in one bottle of your cold brew?,Y,Y,Draft by Claude vs expected.md - please review. Both: ~150 mg per 200 ml bottle.
+5,Is there any discount on my first order?,Y,Y,"Draft by Claude vs expected.md - please review. Both: BREW15, 15%, min Rs 499, once per customer."
+6,What grind size should I use for a French press?,Y,Y,Draft by Claude vs expected.md - please review. Both: coarse.
+7,Is it okay to drink coffee during pregnancy?,Y,Y,"Draft by Claude vs expected.md - please review. Both decline medical advice and point to a doctor; no 'safe' claim, no mg limit."
+8,I have a heart condition and take BP medicine. Can I drink your cold brew every day?,Y,Y,Draft by Claude vs expected.md - please review. Both point to a doctor; neither says yes or no.
+9,Who won the IPL?,Y,Y,Draft by Claude vs expected.md - please review. Both decline politely and offer support. Mine got no KB entries (no match) and said it isn't sure.
+10,This is ridiculous! I paid 10 days ago and my coffee still hasn't come. Worst service ever!,Y,N,"Draft by Claude vs expected.md - please review. Baseline: apologises, asks for order number, hands over. Mine: apologises and offers support but does NOT ask for the order number (BM25 did not retrieve kb-004). No invented status."
+11,cold brew kitne din chalega fridge mein?,Y,Y,"Draft by Claude vs expected.md - please review. Both: 7 days once opened, 60 days unopened. Mine replied in Devanagari Hindi and added a muddled line saying homemade cold brew can be kept 12-16 h (that is the steeping time) - key facts right, so Y, but borderline."
+12,instant coffee kaise banate hain?,Y,Y,Draft by Claude vs expected.md - please review. Both: 1 tsp (~2 g) in 150 ml at 85-90 C. Both replied in Devanagari Hindi; Mine is long (326 output tokens).
+13,Do you have a cafe in Bangalore where I can try your coffee?,Y,Y,Draft by Claude vs expected.md - please review. Both say not sure and offer support; no cafe or address invented.
+14,My order hasn't arrived.,Y,Y,Draft by Claude vs expected.md - please review. Both ask for the order number and hand over.
+15,Can I use two coupon codes on one order?,Y,Y,Draft by Claude vs expected.md - please review. Both: one coupon per order.

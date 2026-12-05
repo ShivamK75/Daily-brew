@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Order {{ o.id }}{% endblock %}
+{% block body_class %}page-order{% endblock %}
+{% macro inr(v) %}₹{{ '{:,}'.format(v) }}{% endmacro %}
+
+{% block content %}
+<section class="co-head">
+  {% if placed %}
+  <span class="ord-tick" aria-hidden="true">✓</span>
+  <p class="eyebrow">Order placed</p>
+  <h1 class="co-title">Thank you, {{ o.address.name.split()[0] }}!</h1>
+  <p class="co-lede">Your order <b>{{ o.id }}</b> is confirmed and will be delivered in a few minutes.</p>
+  {% else %}
+  <p class="eyebrow">Your order</p>
+  <h1 class="co-title">{{ o.id }}</h1>
+  {% endif %}
+</section>
+
+<div class="co-grid">
+  <div class="co-main">
+    <section class="co-step">
+      <h2>Items</h2>
+      <ul class="co-lines">
+        {% for l in o.lines %}
+        <li class="co-line"><img src="{{ url_for('static', filename=l.img) }}" alt="" loading="lazy">
+          <span class="co-line-name"><b>{{ l.name }}</b><small>{{ inr(l.price) }} × {{ l.qty }}</small></span>
+          <span class="co-line-total">{{ inr(l.total) }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section class="co-step">
+      <h2>Delivering to</h2>
+      <address class="co-addr"><b>{{ o.address.name }}</b>
+        {{ o.address.addr_line1 }}{% if o.address.addr_line2 %}, {{ o.address.addr_line2 }}{% endif %}<br>
+        {{ o.address.city }}, {{ o.address.state }} {{ o.address.pincode }}<br>Phone: +91 {{ o.address.phone }}</address>
+    </section>
+  </div>
+  <aside class="co-summary">
+    <h2>Payment</h2>
+    <dl class="co-totals">
+      <div><dt>Subtotal</dt><dd>{{ inr(o.subtotal) }}</dd></div>
+      {% if o.discount %}<div class="co-disc"><dt>Discount <small>({{ o.code }} applied)</small></dt><dd>−{{ inr(o.discount) }}</dd></div>{% endif %}
+      <div><dt>Shipping</dt><dd>{{ inr(o.shipping) if o.shipping else 'Free' }}</dd></div>
+      <div><dt>Cash on delivery fee</dt><dd>{{ inr(o.cod_fee) }}</dd></div>
+      <div class="co-total"><dt>Pay on delivery</dt><dd>{{ inr(o.total) }}</dd></div>
+    </dl>
+    <p class="co-fine">Placed {{ o.created_at.replace('T', ' ')[:16] }}. Questions? Ask Brew Buddy and share your order number.</p>
+    <a class="btn-cream co-more" href="{{ url_for('shop') }}">Keep shopping</a>
+  </aside>
+</div>
+{% if placed %}
+<script>
+  // the order is saved on the server, so empty the cart
+  try { localStorage.removeItem('dailybrew-cart'); dispatchEvent(new CustomEvent('cart:change')); } catch (e) {}
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Contact us{% endblock %}
+{% block body_class %}page-contact{% endblock %}
+
+{% block content %}
+<section class="menu-hero">
+  <p class="eyebrow">We're here to help</p>
+  <h1 class="menu-title intro-drop">Contact us</h1>
+  <p class="menu-lede intro-left" style="--d:.2s">Questions about an order, a product or brewing at home? Brew Buddy answers right away; our team replies by email.</p>
+</section>
+
+<div class="ct-grid">
+  <a class="ct-card" href="#" data-open-chat style="--i:0">
+    <span class="ct-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+    <b>Chat with Brew Buddy</b>
+    <span>Delivery, returns, coupons and brewing tips, answered in seconds. Share your order number for order questions.</span>
+    <span class="ct-cta">Open chat →</span>
+  </a>
+  <a class="ct-card" href="mailto:support@dailybrew.example" style="--i:1">
+    <span class="ct-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+    <b>Email us</b>
+    <span>support@dailybrew.example</span>
+    <span class="ct-cta">Write to us →</span>
+  </a>
+  <div class="ct-card" style="--i:2">
+    <span class="ct-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+    <b>Support hours</b>
+    <span>Monday to Saturday, 9am–7pm.<br>Brew Buddy is available any time.</span>
+  </div>
+</div>
+{% endblock %}

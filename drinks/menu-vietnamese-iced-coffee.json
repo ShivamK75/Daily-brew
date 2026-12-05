@@ -1,0 +1,92 @@
+{
+  "id": "menu-vietnamese-iced-coffee",
+  "benefits": [
+    {
+      "title": "Rich, sweet and strong",
+      "text": "Dark-roast coffee drips slowly onto sweetened condensed milk for a bold, dessert-like coffee."
+    },
+    {
+      "title": "Brewed in a phin",
+      "text": "We use a traditional Vietnamese phin filter, one cup at a time."
+    },
+    {
+      "title": "Made for hot days",
+      "text": "Stirred and poured over ice. Strong enough to beat the heat."
+    }
+  ],
+  "ingredients": [
+    "Dark-roast coffee",
+    "Sweetened condensed milk",
+    "Ice"
+  ],
+  "ingredients_note": "Contains dairy and sugar (from the condensed milk). Vegetarian.",
+  "facts": [
+    {
+      "label": "Brew",
+      "value": "Phin filter, slow drip"
+    },
+    {
+      "label": "Sweetness",
+      "value": "Sweet (condensed milk)"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Slow drip",
+      "text": "Coffee drips slowly through a phin filter onto condensed milk."
+    },
+    {
+      "title": "Stir",
+      "text": "We stir the coffee and condensed milk together."
+    },
+    {
+      "title": "Over ice",
+      "text": "Poured over ice in a 250 ml glass."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is it very sweet?",
+      "a": "Yes. It's sweetened by condensed milk, which is how it's made in Vietnam."
+    },
+    {
+      "q": "Is it strong?",
+      "a": "Yes. It's made with dark-roast coffee and a slow drip."
+    },
+    {
+      "q": "Can it be made vegan?",
+      "a": "Not right now, as condensed milk is part of the recipe."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Tara N.",
+      "city": "Bengaluru",
+      "stars": 5,
+      "date": "2026-11-27",
+      "text": "Took me straight back to Hanoi. Strong, sweet, perfect."
+    },
+    {
+      "name": "Kunal M.",
+      "city": "Kolkata",
+      "stars": 4,
+      "date": "2026-11-14",
+      "text": "Very rich. A little too sweet for me, but the coffee is excellent."
+    },
+    {
+      "name": "Riya S.",
+      "city": "Mumbai",
+      "stars": 5,
+      "date": "2026-11-02",
+      "text": "My new favourite. Like dessert and coffee in one glass."
+    },
+    {
+      "name": "Mira H.",
+      "city": "Shillong",
+      "stars": 5,
+      "date": "2026-10-21",
+      "text": "Strong, sweet and very addictive."
+    }
+  ]
+}

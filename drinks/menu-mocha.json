@@ -1,0 +1,94 @@
+{
+  "id": "menu-mocha",
+  "benefits": [
+    {
+      "title": "Real dark chocolate",
+      "text": "We melt 55% dark chocolate into the cup, not a powder or a syrup."
+    },
+    {
+      "title": "Coffee and dessert in one",
+      "text": "Espresso, chocolate and steamed milk, topped with whipped cream and a chocolate drizzle."
+    },
+    {
+      "title": "A treat that still wakes you up",
+      "text": "Sweet and indulgent, with a full double shot of espresso underneath."
+    }
+  ],
+  "ingredients": [
+    "Double shot of 100% arabica espresso",
+    "55% dark chocolate",
+    "Steamed milk",
+    "Whipped cream",
+    "Chocolate drizzle"
+  ],
+  "ingredients_note": "Contains dairy. Vegetarian.",
+  "facts": [
+    {
+      "label": "Shots",
+      "value": "Double"
+    },
+    {
+      "label": "Chocolate",
+      "value": "55% dark"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Melt the chocolate",
+      "text": "Dark chocolate is melted in the cup with the hot espresso."
+    },
+    {
+      "title": "Add the milk",
+      "text": "Steamed milk is stirred in until smooth."
+    },
+    {
+      "title": "Top it off",
+      "text": "Whipped cream and a drizzle of chocolate finish it."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is it very sweet?",
+      "a": "It's sweet from the chocolate but not sugary; 55% dark chocolate keeps it rich rather than cloying."
+    },
+    {
+      "q": "Can I skip the whipped cream?",
+      "a": "Of course, just ask."
+    },
+    {
+      "q": "Does it have caffeine?",
+      "a": "Yes, a double shot of espresso plus a little from the chocolate."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Aisha K.",
+      "city": "Bengaluru",
+      "stars": 5,
+      "date": "2026-11-23",
+      "text": "You can taste real chocolate. This is my weekend treat."
+    },
+    {
+      "name": "Rahul J.",
+      "city": "Indore",
+      "stars": 5,
+      "date": "2026-11-09",
+      "text": "Rich, not too sweet, and the coffee still shines through."
+    },
+    {
+      "name": "Pooja L.",
+      "city": "Pune",
+      "stars": 4,
+      "date": "2026-10-27",
+      "text": "Delicious! A bit heavy for every day, perfect as a treat."
+    },
+    {
+      "name": "Yash R.",
+      "city": "Vadodara",
+      "stars": 3,
+      "date": "2026-10-13",
+      "text": "Nice chocolate, but too rich for me to finish."
+    }
+  ]
+}

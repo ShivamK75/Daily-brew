@@ -1,0 +1,91 @@
+{
+  "id": "menu-affogato",
+  "benefits": [
+    {
+      "title": "Hot meets cold",
+      "text": "A double shot of hot espresso poured over cold vanilla bean gelato. It melts into a creamy, bittersweet sauce."
+    },
+    {
+      "title": "Half dessert, half coffee",
+      "text": "The perfect end to a meal, or a treat on its own."
+    },
+    {
+      "title": "Real vanilla bean gelato",
+      "text": "Smooth gelato flecked with vanilla seeds."
+    }
+  ],
+  "ingredients": [
+    "Vanilla bean gelato",
+    "Double shot of 100% arabica espresso"
+  ],
+  "ingredients_note": "Contains dairy and sugar. Vegetarian.",
+  "facts": [
+    {
+      "label": "Shots",
+      "value": "Double"
+    },
+    {
+      "label": "Gelato",
+      "value": "Vanilla bean"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Scoop",
+      "text": "A scoop of vanilla bean gelato goes into a glass."
+    },
+    {
+      "title": "Pull the shots",
+      "text": "A fresh double shot is pulled."
+    },
+    {
+      "title": "Pour",
+      "text": "The hot espresso is poured over the gelato right before serving. Eat it with a spoon."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How is it delivered?",
+      "a": "The espresso and gelato come separately, so you can pour the shot over the gelato yourself when it arrives."
+    },
+    {
+      "q": "Is it a drink or a dessert?",
+      "a": "Both. Eat it with a spoon, then drink what's left."
+    },
+    {
+      "q": "Does it have caffeine?",
+      "a": "Yes, a double shot of espresso."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Naina R.",
+      "city": "Mumbai",
+      "stars": 5,
+      "date": "2026-11-16",
+      "text": "Pouring the espresso myself was so fun. Delicious."
+    },
+    {
+      "name": "Kartik S.",
+      "city": "Bengaluru",
+      "stars": 5,
+      "date": "2026-11-04",
+      "text": "Perfect balance of bitter coffee and sweet gelato."
+    },
+    {
+      "name": "Farah A.",
+      "city": "Hyderabad",
+      "stars": 4,
+      "date": "2026-10-23",
+      "text": "Lovely dessert. I'd like a bigger scoop!"
+    },
+    {
+      "name": "Simran K.",
+      "city": "Amritsar",
+      "stars": 5,
+      "date": "2026-10-10",
+      "text": "The best dessert on the menu. Love the hot and cold together."
+    }
+  ]
+}

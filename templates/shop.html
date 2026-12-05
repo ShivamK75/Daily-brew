@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{# The shop: one grid with everything we sell. Bottled cold brew (every products/*.json file) comes first, then the café
+   drinks (menu.py). Every card opens /product/<id>, which uses the same page layout for both.
+   Search + category chips are static/menu.js. #}
+{% block title %}Shop{% endblock %}
+{% block body_class %}page-shop{% endblock %}
+
+{% set cat_words = {
+    "bottles": "bottle bottled cold brew pack take home",
+    "hot": "coffee hot espresso",
+    "iced": "coffee iced cold brew frappe blended",
+} %}
+{% set diet_label = {"veg": "Vegetarian", "vegan": "Vegan", "nonveg": "Non-vegetarian"} %}
+
+{% macro card(id, cat, cat_name, name, desc, price, img, size, diet, search, badge='', badge_new=false, mrp=none, focus='center', i=0) %}
+{% set href = url_for('product', slug=id) %}
+<article class="menu-card" style="--i:{{ i }}" data-id="{{ id }}" data-cat="{{ cat }}" data-href="{{ href }}" data-search="{{ search }}">
+  <div class="mc-img">
+    <img src="{{ url_for('static', filename=img) }}" alt="{{ name }}" loading="lazy" width="800" height="600" style="object-position: {{ focus }}">
+    {% if badge %}<span class="mc-badge{{ ' new' if badge_new }}">{{ badge }}</span>{% endif %}
+  </div>
+  <div class="mc-body">
+    <p class="mc-cat">{{ cat_name }}{% set r = ratings.get(id) %}{% if r and r[0] %}<span class="mc-rating" aria-label="Rated {{ r[0] }} out of 5 from {{ r[1] }} reviews">★ {{ r[0] }} <small>({{ r[1] }})</small></span>{% endif %}</p>
+    <div class="mc-top">
+      {% if diet %}<i class="diet-dot diet-{{ diet }}" title="{{ diet_label[diet] }}" aria-label="{{ diet_label[diet] }}"></i>{% endif %}
+      <h3 class="mc-name"><a class="mc-open" href="{{ href }}" data-text="{{ name }}">{{ name }}</a></h3>
+      <span class="mc-price">₹{{ price }}{% if mrp %} <s>₹{{ mrp }}</s>{% endif %}</span>
+    </div>
+    <p class="mc-desc" data-text="{{ desc }}">{{ desc }}</p>
+    <div class="mc-foot">
+      <span class="mc-size">{{ size }}</span>
+      <button class="mc-add add-cart" type="button" data-id="{{ id }}" data-name="{{ name }}" data-price="{{ price }}" data-img="{{ url_for('static', filename=img) }}" aria-label="Add {{ name }} to cart">
+        <span class="add-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Add</span><span class="added-label" aria-hidden="true">Added ✓</span>
+      </button>
+    </div>
+  </div>
+</article>
+{% endmacro %}
+
+{% block content %}
+{% include "_offer_banner.html" %}
+
+<section class="menu-hero">
+  <p class="eyebrow">Daily Brew shop</p>
+  <h1 class="menu-title intro-drop">Shop</h1>
+  <p class="menu-lede intro-left" style="--d:.2s">Bottled cold brew for your fridge and every coffee from our café, made from medium-roast Chikmagalur arabica.</p>
+
+  <label class="menu-search intro-left" style="--d:.35s">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="search" id="menu-q" placeholder="Search espresso, cold brew, mocha…" autocomplete="off" aria-label="Search the shop">
+    <kbd aria-hidden="true">/</kbd>
+    <button type="button" class="menu-search-clear" id="menu-q-clear" aria-label="Clear search" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </label>
+  <div class="shop-filters intro-left" style="--d:.45s" role="group" aria-label="Show">
+    <button type="button" class="shop-chip on" data-filter="" aria-pressed="true">All</button>
+    <button type="button" class="shop-chip" data-filter="bottles" aria-pressed="false">Cold brew bottles</button>
+    {% for c in categories %}<button type="button" class="shop-chip" data-filter="{{ c.id }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
+  </div>
+  <p class="menu-count" id="menu-count" aria-live="polite">{{ products|length + items|length }} items</p>
+</section>
+
+<div class="menu-grid shop-all" id="menu-grid">
+  {% set n = products|length %}
+  {% for p in products %}
+  {{ card(p.slug, 'bottles', 'Cold brew bottle', p.name.replace('Daily Brew ', ''), p.tagline, p.price, p.image.src, p.pack, none,
+          p.name ~ ' ' ~ p.tagline ~ ' ' ~ p.pack ~ ' ' ~ cat_words.bottles,
+          badge=(p.discount_pct ~ '% off') if p.discount_pct else 'Bottled', badge_new=not p.discount_pct, mrp=p.mrp,
+          focus=p.image.focus or 'center', i=loop.index0) }}
+  {% endfor %}
+  {% set cat_name = {} %}{% for c in categories %}{% set _ = cat_name.update({c.id: c.name}) %}{% endfor %}
+  {% for m in items %}
+  {{ card(m.id, m.cat, cat_name[m.cat], m.name, m.desc, m.price, m.img, m.size, m.diet,
+          m.name ~ ' ' ~ m.desc ~ ' ' ~ cat_name[m.cat] ~ ' ' ~ cat_words[m.cat] ~ ' ' ~ diet_label[m.diet] ~ (' veg vegetarian' if m.diet == 'vegan' else '') ~ ' ' ~ m.tags|join(' ') ~ ('' if m.caffeine else ' caffeine-free decaf'),
+          badge='Popular' if 'popular' in m.tags else ('New' if 'new' in m.tags else ''), badge_new='popular' not in m.tags,
+          i=(n + loop.index0) % 8) }}
+  {% endfor %}
+</div>
+
+<div class="menu-empty" id="menu-empty" hidden>
+  <img src="{{ url_for('static', filename='img/menu/hot.svg') }}" alt="" aria-hidden="true">
+  <h2>Nothing in the shop matches that</h2>
+  <p>Try another word, like "latte", "cold brew" or "vegan".</p>
+  <button type="button" class="btn-cream sm" id="menu-empty-reset">Show everything</button>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='offer.js') }}"></script>
+<script src="{{ url_for('static', filename='menu.js') }}"></script>{% endblock %}

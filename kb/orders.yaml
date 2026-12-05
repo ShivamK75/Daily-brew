@@ -1,0 +1,15 @@
+- id: kb-004
+  topic: orders
+  text: Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code. For order status, ask for the order number and hand over to the support team.
+- id: kb-012
+  topic: orders
+  text: You can cancel an order from My Orders before it ships. Once an order has shipped it cannot be cancelled, but you can refuse the delivery and we will refund you after it comes back to us.
+- id: kb-013
+  topic: orders
+  text: Report damaged, leaking or wrong items within 48 hours of delivery with a photo, and we will replace or refund them. Refunds go to the original payment method within 5–7 business days. Opened food products cannot be returned otherwise.
+- id: kb-014
+  topic: orders
+  text: Shipping is free on orders above ₹499; below that a ₹49 shipping fee applies. Cash on delivery is available with a ₹30 fee. We currently ship only within India.
+- id: kb-015
+  topic: orders
+  text: We accept UPI, debit and credit cards, net banking and cash on delivery.

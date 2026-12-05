@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{# Checkout (sign-in needed). The cart is in localStorage, so static/checkout.js reads it and asks /api/quote for the
+   prices; the server prices everything again when the order is placed (orders.py). #}
+{% block title %}Checkout{% endblock %}
+{% block body_class %}page-checkout{% endblock %}
+
+{% macro field(name, label, value='', type='text', autocomplete='off', extra='') %}
+<label class="pf-field"><span>{{ label }}</span>
+  <input type="{{ type }}" name="{{ name }}" autocomplete="{{ autocomplete }}" value="{{ form[name] if name in form else value }}" {{ extra|safe }}></label>
+{% endmacro %}
+
+{% block content %}
+{% set has_addr = me.addr_line1 and me.phone %}
+<section class="co-head">
+  <p class="eyebrow">Checkout</p>
+  <h1 class="co-title">Almost there, {{ me.name.split()[0] }}</h1>
+</section>
+
+{% if error %}<p class="login-error co-error" role="alert">{{ error }}</p>{% endif %}
+
+<div class="co-grid" id="checkout" data-first-order="{{ 1 if first_order else 0 }}" data-offer-code="{{ offer.code if offer else '' }}">
+  <div class="co-main">
+    <!-- 1. address -->
+    <section class="co-step" aria-labelledby="co-addr-h">
+      <h2 id="co-addr-h"><span class="co-num">1</span>Delivery address</h2>
+      {% if has_addr and not form %}
+      <address class="co-addr" id="co-addr-card">
+        <b>{{ me.name }}</b>
+        {{ me.addr_line1 }}{% if me.addr_line2 %}, {{ me.addr_line2 }}{% endif %}<br>
+        {{ me.city }}, {{ me.state }} {{ me.pincode }}<br>
+        Phone: +91 {{ me.phone }}
+      </address>
+      <button type="button" class="pf-link" id="co-addr-edit">Change address</button>
+      {% endif %}
+      <form method="post" class="pf-form co-addr-form" id="co-addr-form" novalidate {% if has_addr and not form %}hidden{% endif %}>
+        <input type="hidden" name="action" value="address">
+        {{ field('addr_line1', 'House / flat no., building, street', me.addr_line1, autocomplete='address-line1', extra='maxlength="120" required') }}
+        {{ field('addr_line2', 'Area, landmark (optional)', me.addr_line2, autocomplete='address-line2', extra='maxlength="120"') }}
+        <div class="pf-row">
+          {{ field('city', 'City', me.city, autocomplete='address-level2', extra='maxlength="60" required') }}
+          {{ field('pincode', 'PIN code', me.pincode, autocomplete='postal-code', extra='inputmode="numeric" maxlength="6" required') }}
+        </div>
+        {% set chosen = form.state if 'state' in form else me.state %}
+        <label class="pf-field pf-select"><span>State</span>
+          <select name="state" autocomplete="address-level1" required>
+            <option value="" {{ 'selected' if not chosen }}>Choose…</option>
+            {% for st in states %}<option {{ 'selected' if st == chosen }}>{{ st }}</option>{% endfor %}
+          </select></label>
+        <label class="pf-field pf-phone"><span>Mobile number (for the courier)</span>
+          <span class="pf-tel"><b>+91</b><input type="tel" name="phone" autocomplete="tel-national" inputmode="numeric" maxlength="14"
+            value="{{ form.phone if 'phone' in form else me.phone }}" placeholder="98765 43210" required></span></label>
+        <button class="pf-save" type="submit">Save address</button>
+      </form>
+    </section>
+
+    <!-- 2. items -->
+    <section class="co-step" aria-labelledby="co-items-h">
+      <h2 id="co-items-h"><span class="co-num">2</span>Your order</h2>
+      <ul class="co-lines" id="co-lines" aria-live="polite"><li class="co-loading">Loading your cart…</li></ul>
+      <div class="co-empty" id="co-empty" hidden>
+        <p>Your cart is empty.</p>
+        <a class="btn-cream sm" href="{{ url_for('shop') }}">Browse the shop</a>
+      </div>
+      <p class="co-note" id="co-dropped" hidden></p>
+    </section>
+
+    <!-- 3. payment -->
+    <section class="co-step" aria-labelledby="co-pay-h">
+      <h2 id="co-pay-h"><span class="co-num">3</span>Payment</h2>
+      <label class="co-pay"><input type="radio" name="pay" checked disabled> <span><b>Cash on delivery</b><small>Pay the courier in cash or UPI when it arrives. ₹30 COD fee.</small></span></label>
+      <p class="co-note">Online payment isn't connected in this demo store, so every order is cash on delivery.</p>
+    </section>
+  </div>
+
+  <!-- summary -->
+  <aside class="co-summary" aria-labelledby="co-sum-h">
+    <h2 id="co-sum-h">Summary</h2>
+    <form class="co-code" id="co-code-form">
+      <label class="pf-field"><span>Coupon code</span><input id="co-code" name="code" autocomplete="off" maxlength="20" placeholder="{{ offer.code if offer and first_order else 'Enter code' }}"></label>
+      <button type="submit" class="co-apply">Apply</button>
+    </form>
+    <p class="co-code-msg" id="co-code-msg" role="status"></p>
+    <!-- applied coupon: a ticket with the text sliding through it (static/checkout.js fills it) -->
+    <div class="co-coupon" id="co-coupon" hidden aria-hidden="true"><div class="co-coupon-track" id="co-coupon-track"></div></div>
+    <dl class="co-totals">
+      <div><dt>Subtotal</dt><dd id="co-sub">–</dd></div>
+      <div class="co-disc" id="co-disc-row" hidden><dt>Discount <small id="co-disc-code"></small></dt><dd id="co-disc">–</dd></div>
+      <div><dt>Shipping</dt><dd id="co-ship">–</dd></div>
+      <div><dt>Cash on delivery fee</dt><dd id="co-cod">–</dd></div>
+      <div class="co-total"><dt>Total</dt><dd id="co-total">–</dd></div>
+    </dl>
+    <form method="post" id="co-place-form">
+      <input type="hidden" name="action" value="place">
+      <input type="hidden" name="items" id="co-items-json">
+      <input type="hidden" name="code" id="co-code-final">
+      <button class="login-btn co-place" id="co-place" type="submit" disabled>Place order</button>
+    </form>
+    <p class="co-hint" id="co-hint">{% if not has_addr %}Add your delivery address to place the order.{% endif %}</p>
+    <p class="co-fine">Your order will be delivered in a few minutes.</p>
+  </aside>
+</div>
+<script>window.CHECKOUT_HAS_ADDRESS = {{ 'true' if has_addr else 'false' }};</script>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='checkout.js') }}"></script>{% endblock %}

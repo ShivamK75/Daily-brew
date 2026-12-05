@@ -1,0 +1,86 @@
+{
+  "id": "menu-iced-latte",
+  "benefits": [
+    {
+      "title": "Creamy and cold",
+      "text": "Espresso poured over ice and topped with cold milk: smooth, mellow and refreshing."
+    },
+    {
+      "title": "Easy to customise",
+      "text": "Ask for oat milk or a pump of hazelnut syrup."
+    },
+    {
+      "title": "A big glass",
+      "text": "350 ml to keep you cool through the afternoon."
+    }
+  ],
+  "ingredients": [
+    "Double shot of 100% arabica espresso",
+    "Cold milk (dairy or oat)",
+    "Ice",
+    "Optional: hazelnut syrup"
+  ],
+  "ingredients_note": "Contains dairy unless made with oat milk. Vegetarian.",
+  "facts": [
+    {
+      "label": "Shots",
+      "value": "Double"
+    },
+    {
+      "label": "Milk",
+      "value": "Dairy, or oat on request"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Ice first",
+      "text": "A 350 ml glass is filled with ice."
+    },
+    {
+      "title": "Add the espresso",
+      "text": "A fresh double shot is poured over the ice."
+    },
+    {
+      "title": "Top with milk",
+      "text": "Cold milk goes on top for that layered look. Stir before you sip."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I get it with oat milk?",
+      "a": "Yes, just ask."
+    },
+    {
+      "q": "Is it sweet?",
+      "a": "No sugar is added. Add a pump of hazelnut syrup if you like it sweet."
+    },
+    {
+      "q": "How is it different from a frappé?",
+      "a": "An iced latte is poured over ice; a frappé is blended into a thick, icy drink."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Mehak D.",
+      "city": "Chandigarh",
+      "stars": 5,
+      "date": "2026-11-17",
+      "text": "Beautiful layers and very smooth. The hazelnut version is a must."
+    },
+    {
+      "name": "Rohit V.",
+      "city": "Mumbai",
+      "stars": 4,
+      "date": "2026-11-06",
+      "text": "Nice and creamy. Wish the ice melted a bit slower."
+    },
+    {
+      "name": "Sanya K.",
+      "city": "Delhi",
+      "stars": 5,
+      "date": "2026-10-25",
+      "text": "Ordered with oat milk, tasted great."
+    }
+  ]
+}

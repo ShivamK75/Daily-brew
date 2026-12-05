@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Daily Brew{% endblock %} · Daily Brew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    // arriving from a nav-pill click: keep the header still so the pill looks continuous
+    try { if (sessionStorage.getItem('navSlide')) { document.documentElement.classList.add('nav-cont'); sessionStorage.removeItem('navSlide'); } } catch (e) {}
+  </script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+  <!-- background: coffee beans + silky folds, moved with scroll for parallax -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-beans" data-parallax="0.25"></div>
+    <div class="bg-waves" data-parallax="0.1"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="logo" href="{{ url_for('home') }}" aria-label="Daily Brew home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20h24v8a12 12 0 0 1-24 0z" fill="#c8660f"/><path d="M34 22h3a5 5 0 0 1 0 10h-4" fill="none" stroke="#c8660f" stroke-width="3"/><path d="M6 42h32" stroke="#c8660f" stroke-width="3" stroke-linecap="round"/><path class="logo-steam" d="M17 15c-2-3 2-4 0-8M24 15c-2-3 2-4 0-8" stroke="#e8a466" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+    </a>
+    {% set ep = request.endpoint or '' %}
+    <nav class="pill-nav">
+      <span class="nav-pill" aria-hidden="true"></span>
+      <a href="{{ url_for('home') }}" class="{{ 'on' if ep == 'home' }}">Home</a>
+      <a href="{{ url_for('shop') }}" class="{{ 'on' if ep in ('shop', 'product') }}">Shop</a>
+      <a href="{{ url_for('results') }}" class="{{ 'on' if ep == 'results' }}">Results</a>
+      <a href="{{ url_for('contact') }}" class="{{ 'on' if ep == 'contact' }}">Contact us</a>
+    </nav>
+    <div class="top-right">
+      <button class="cart-btn" id="cart-btn" type="button" aria-label="Open cart" aria-expanded="false" aria-controls="cart-drawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.6-1.2L21 8H6.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-count" id="cart-count" hidden>0</span>
+      </button>
+      {% if session.user %}
+      {% set initials = (session.user.name.split()|map('first')|join('')|upper)[:2] %}
+      {% macro face(cls) %}<span class="{{ cls }}">{% if session.user.photo %}<img src="{{ url_for('avatar', v=session.user.photo) }}" alt="">{% else %}{{ initials }}{% endif %}</span>{% endmacro %}
+      <div class="account">
+        <button class="avatar{{ ' has-photo' if session.user.photo }}" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu"
+                aria-label="Account menu for {{ session.user.name }}">{{ face('avatar-face') }}</button>
+        <div class="account-menu" id="account-menu">
+          <a class="am-head" href="{{ url_for('profile') }}">
+            {{ face('am-face') }}
+            <span><b>{{ session.user.name }}</b><small>{{ session.user.email }}</small></span>
+          </a>
+          <nav class="am-links">
+            <a href="{{ url_for('profile') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>My profile</a>
+          </nav>
+          <form method="post" action="{{ url_for('logout') }}"><button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Sign out</button></form>
+        </div>
+      </div>
+      {% elif ep not in ('login', 'signup') %}
+      <a class="signin-btn" href="{{ url_for('login', next=request.full_path.rstrip('?') if request.path != '/' else None) }}">Sign in</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <!-- Cart: slide-in drawer from the right. Items live in localStorage; checkout (/checkout) needs sign-in. -->
+  <div class="cart-scrim" id="cart-scrim" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Your cart" hidden>
+    <header class="cart-head">
+      <h2>Your cart</h2>
+      <button class="cart-close" id="cart-close" type="button" aria-label="Close cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </header>
+    <ul class="cart-items" id="cart-items"></ul>
+    <div class="cart-empty" id="cart-empty">
+      <p>Your cart is empty.</p>
+      <a class="btn-cream sm" href="{{ url_for('shop') }}" data-close-cart>Browse the shop</a>
+    </div>
+    <footer class="cart-foot" id="cart-foot" hidden>
+      <div class="cart-total"><span>Subtotal</span><b id="cart-total">₹0</b></div>
+      <small>Shipping is free above ₹499.</small>
+      <a class="btn-cream cart-checkout" href="{{ url_for('checkout') }}">{{ 'Checkout' if session.user else 'Sign in to checkout' }}</a>
+    </footer>
+  </aside>
+
+  <main id="main">{% block content %}{% endblock %}</main>
+
+  <footer class="site-foot">
+    <div class="foot-brand">
+      <a class="foot-logo" href="{{ url_for('home') }}">Daily Brew</a>
+      <small>© 2026 Daily Brew. A made-up brand.</small>
+    </div>
+    <div class="foot-col"><h4>Services</h4><a href="#" data-open-chat>Brew Buddy</a><a href="{{ url_for('shop') }}">Shop</a></div>
+    <div class="foot-col"><h4>About us</h4><a href="{{ url_for('home') }}#about">Our story</a><a href="{{ url_for('results') }}">Results</a></div>
+    <div class="foot-col"><h4>Contact us</h4><a href="{{ url_for('contact') }}">Get in touch</a><span>support@dailybrew.example</span><span>Mon–Sat, 9am–7pm</span></div>
+  </footer>
+
+  <!-- Brew Buddy chat: floating button in the bottom-right corner on every page -->
+  <button class="chat-fab" id="chat-fab" aria-label="Open Brew Buddy chat" aria-expanded="false" aria-controls="chat-panel">
+    <span class="fab-ring"></span>
+    <svg class="fab-icon fab-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="10.5" r="1.2" fill="currentColor"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor"/></svg>
+    <svg class="fab-icon fab-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </button>
+  <section class="chat-panel" id="chat-panel" aria-label="Brew Buddy chat" hidden>
+    <header class="chat-head">
+      <div class="chat-id">
+        <span class="chat-avatar" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M10 20h24v8a12 12 0 0 1-24 0z" fill="#fff"/><path d="M34 22h3a5 5 0 0 1 0 10h-4" fill="none" stroke="#fff" stroke-width="3"/><path class="logo-steam" d="M17 15c-2-3 2-4 0-8M24 15c-2-3 2-4 0-8" stroke="#ffe2c4" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+          <span class="chat-dot"></span>
+        </span>
+        <div><b>Brew Buddy</b><small>Usually replies in a few seconds</small></div>
+      </div>
+    </header>
+    <div class="chat-log" id="chat-log">
+      <div class="msg bot"><p>Hi! I'm Brew Buddy. Ask me about brewing, storage, caffeine, products, offers or your order.</p></div>
+    </div>
+    <!-- Suggested questions (from eval/questions.txt); click one to ask it -->
+    {% if chat_questions %}
+    <div class="chips" aria-label="Suggested questions">
+      {% for q in chat_questions %}<button class="chip" type="button" style="--i:{{ [loop.index0, 8]|min }}">{{ q }}</button>{% endfor %}
+    </div>
+    {% endif %}
+    <form class="chat-form" id="chat-form">
+      <input id="chat-q" autocomplete="off" placeholder="Type a question…" required>
+      <button class="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6z" fill="currentColor"/></svg></button>
+    </form>
+  </section>
+
+  <script src="{{ url_for('static', filename='motion.js') }}"></script>
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+  <script src="{{ url_for('static', filename='cart.js') }}"></script>
+  {% if session.user %}<script src="{{ url_for('static', filename='account.js') }}"></script>{% endif %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

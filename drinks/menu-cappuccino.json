@@ -1,0 +1,91 @@
+{
+  "id": "menu-cappuccino",
+  "benefits": [
+    {
+      "title": "That velvety foam",
+      "text": "A deep layer of microfoam sits on a double shot, so every sip is light, creamy and full of coffee."
+    },
+    {
+      "title": "Finished with latte art",
+      "text": "Every cup is poured by hand and finished with latte art."
+    },
+    {
+      "title": "Oat milk at no extra cost",
+      "text": "Ask for oat milk and we'll make it dairy-free at the same price."
+    }
+  ],
+  "ingredients": [
+    "Double shot of 100% arabica espresso",
+    "Steamed milk and microfoam (dairy or oat)"
+  ],
+  "ingredients_note": "Contains dairy unless made with oat milk. Vegetarian.",
+  "facts": [
+    {
+      "label": "Shots",
+      "value": "Double"
+    },
+    {
+      "label": "Milk",
+      "value": "Dairy, or oat at no extra cost"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Pull the shots",
+      "text": "A double shot is pulled into a warm 240 ml cup."
+    },
+    {
+      "title": "Steam the milk",
+      "text": "Milk is steamed until glossy, with plenty of fine foam."
+    },
+    {
+      "title": "Pour and finish",
+      "text": "We pour it over the espresso and finish with latte art."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What's the difference from a latte?",
+      "a": "A cappuccino has less milk and a thicker layer of foam, so it tastes stronger and feels lighter."
+    },
+    {
+      "q": "Can I get it with oat milk?",
+      "a": "Yes, at no extra cost."
+    },
+    {
+      "q": "Is it sweetened?",
+      "a": "No. Ask for sugar on the side if you like."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Priya R.",
+      "city": "Bengaluru",
+      "stars": 5,
+      "date": "2026-11-24",
+      "text": "The foam is unreal. Tastes like a proper café cappuccino even after delivery."
+    },
+    {
+      "name": "Aditya K.",
+      "city": "Mumbai",
+      "stars": 5,
+      "date": "2026-11-10",
+      "text": "Ordered with oat milk, no extra charge, and it was perfect."
+    },
+    {
+      "name": "Nisha T.",
+      "city": "Jaipur",
+      "stars": 4,
+      "date": "2026-10-28",
+      "text": "Rich and creamy. The latte art was a sweet touch."
+    },
+    {
+      "name": "Vikram P.",
+      "city": "Ahmedabad",
+      "stars": 5,
+      "date": "2026-10-12",
+      "text": "Best cappuccino in town, I order it almost daily."
+    }
+  ]
+}

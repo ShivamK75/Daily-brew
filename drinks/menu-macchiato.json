@@ -1,0 +1,91 @@
+{
+  "id": "menu-macchiato",
+  "benefits": [
+    {
+      "title": "Espresso, softened",
+      "text": "A spoonful of milk foam rounds off the sharp edges without hiding the coffee."
+    },
+    {
+      "title": "Small and strong",
+      "text": "All the punch of a double shot in a 90 ml cup."
+    },
+    {
+      "title": "For espresso lovers",
+      "text": "A good step if you find straight espresso a little too intense."
+    }
+  ],
+  "ingredients": [
+    "Double shot of 100% arabica espresso",
+    "A spoonful of steamed milk foam"
+  ],
+  "ingredients_note": "Contains dairy. Vegetarian.",
+  "facts": [
+    {
+      "label": "Shots",
+      "value": "Double"
+    },
+    {
+      "label": "Milk",
+      "value": "A spoonful of foam"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Pull the shots",
+      "text": "A fresh double shot goes into a small cup."
+    },
+    {
+      "title": "Mark it",
+      "text": "We spoon a little steamed milk foam on top ('macchiato' means 'marked')."
+    },
+    {
+      "title": "Serve right away",
+      "text": "It's best drunk while the foam is still airy."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is this the big caramel drink some chains sell?",
+      "a": "No. Ours is the traditional macchiato: espresso with a little foam, 90 ml."
+    },
+    {
+      "q": "Can I have it with oat milk foam?",
+      "a": "Yes, just ask."
+    },
+    {
+      "q": "Is it sweet?",
+      "a": "No sugar is added. Ask for some on the side."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Siddharth V.",
+      "city": "Pune",
+      "stars": 5,
+      "date": "2026-11-12",
+      "text": "Exactly how a macchiato should be. Strong with just a hint of milk."
+    },
+    {
+      "name": "Tanya B.",
+      "city": "Kolkata",
+      "stars": 4,
+      "date": "2026-10-30",
+      "text": "Lovely texture. Wish it came in a slightly bigger cup."
+    },
+    {
+      "name": "Joseph D.",
+      "city": "Kochi",
+      "stars": 5,
+      "date": "2026-10-15",
+      "text": "The foam is silky and the espresso underneath is perfect."
+    },
+    {
+      "name": "Omkar J.",
+      "city": "Nashik",
+      "stars": 4,
+      "date": "2026-10-04",
+      "text": "Tasty, though I'd like a bit more foam on top."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/users.db
+data/avatars/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+*.log

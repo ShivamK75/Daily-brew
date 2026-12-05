@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block body_class %}page-profile{% endblock %}
+
+{# a plain field: small label on top, value underneath (no floating label).
+   Value comes from the failed post if there was one, else from the account. #}
+{% macro field(name, label, section, value='', type='text', autocomplete='off', extra='') %}
+<label class="pf-field">
+  <span>{{ label }}</span>
+  <input type="{{ type }}" name="{{ name }}" autocomplete="{{ autocomplete }}"
+         value="{{ form[name] if form and form.section == section and name in form else value }}" {{ extra|safe }}>
+</label>
+{% endmacro %}
+
+{% macro error(section) %}{% if errors[section] %}<p class="login-error pf-error" role="alert">{{ errors[section] }}</p>{% endif %}{% endmacro %}
+
+{% macro chevron() %}<svg class="pf-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>{% endmacro %}
+
+{% block content %}
+{% set initials = (me.name.split()|map('first')|join('')|upper)[:2] %}
+{% set active = (errors.keys()|list|first) or 'details' %}
+
+<div class="pf-panel" data-active="{{ active }}">
+  <a class="pf-close" id="pf-close" href="{{ url_for('home') }}" aria-label="Close profile" title="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </a>
+  <!-- left: who you are + the sections -->
+  <aside class="pf-side">
+    <div class="pf-photo-wrap">
+      <div class="pf-photo" id="pf-photo">
+        {% if me.photo %}<img src="{{ url_for('avatar', v=session.user.photo) }}" alt="Your profile photo">{% else %}<span>{{ initials }}</span>{% endif %}
+      </div>
+      <label class="pf-cam" title="Change photo">
+        <input type="file" id="pf-file" accept="image/jpeg,image/png,image/webp" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span class="sr-only">Change photo</span>
+      </label>
+    </div>
+    <h1 class="pf-name">{{ me.name }}</h1>
+    <p class="pf-mail">{{ me.email }}</p>
+    <button type="button" class="pf-edit-btn" id="pf-pick">{{ 'Edit photo' if me.photo else 'Add a photo' }}</button>
+    {% if me.photo %}
+    <form method="post" class="pf-remove"><input type="hidden" name="section" value="remove_photo"><button class="pf-link" type="submit">Remove photo</button></form>
+    {% endif %}
+
+    <nav class="pf-nav" aria-label="Profile sections">
+      <a href="#details" data-pane="details">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        Personal details {{ chevron() }}</a>
+      <a href="#address" data-pane="address">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        Delivery address {{ chevron() }}</a>
+      <a href="#password" data-pane="password">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Change password {{ chevron() }}</a>
+    </nav>
+    <form method="post" action="{{ url_for('logout') }}" class="pf-nav pf-out">
+      <button type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>
+        Sign out</button>
+    </form>
+    <p class="pf-since">Member since {{ since }}</p>
+  </aside>
+
+  <!-- right: one section at a time -->
+  <div class="pf-main">
+    <section class="pf-pane" data-pane="details" aria-labelledby="h-details">
+      <h2 id="h-details">Personal details</h2>
+      <p class="pf-sub">How we address you and reach you about orders.</p>
+      {{ error('details') }}
+      <form method="post" class="pf-form" novalidate>
+        <input type="hidden" name="section" value="details">
+        {{ field('name', 'Full name', 'details', me.name, autocomplete='name', extra='required maxlength="60"') }}
+        <label class="pf-field pf-locked">
+          <span>Email (used to sign in)</span>
+          <input type="email" value="{{ me.email }}" disabled>
+        </label>
+        <label class="pf-field pf-phone">
+          <span>Mobile number (optional)</span>
+          <span class="pf-tel"><b>+91</b><input type="tel" name="phone" autocomplete="tel-national" inputmode="numeric" maxlength="14"
+            value="{{ form.phone if form and form.section == 'details' else me.phone }}" placeholder="98765 43210"></span>
+        </label>
+        <button class="pf-save" type="submit">Save details</button>
+      </form>
+    </section>
+
+    <section class="pf-pane" data-pane="address" aria-labelledby="h-address">
+      <h2 id="h-address">Delivery address</h2>
+      <p class="pf-sub">Where your coffee gets delivered.</p>
+      {{ error('address') }}
+      <form method="post" class="pf-form" novalidate>
+        <input type="hidden" name="section" value="address">
+        {{ field('addr_line1', 'House / flat no., building, street', 'address', me.addr_line1, autocomplete='address-line1', extra='maxlength="120"') }}
+        {{ field('addr_line2', 'Area, landmark (optional)', 'address', me.addr_line2, autocomplete='address-line2', extra='maxlength="120"') }}
+        <div class="pf-row">
+          {{ field('city', 'City', 'address', me.city, autocomplete='address-level2', extra='maxlength="60"') }}
+          {{ field('pincode', 'PIN code', 'address', me.pincode, autocomplete='postal-code', extra='inputmode="numeric" maxlength="6"') }}
+        </div>
+        {% set chosen = form.state if form and form.section == 'address' else me.state %}
+        <label class="pf-field pf-select">
+          <span>State</span>
+          <select name="state" autocomplete="address-level1">
+            <option value="" {{ 'selected' if not chosen }}>Choose…</option>
+            {% for st in states %}<option {{ 'selected' if st == chosen }}>{{ st }}</option>{% endfor %}
+          </select>
+        </label>
+        <button class="pf-save" type="submit">{{ 'Update address' if me.addr_line1 else 'Save address' }}</button>
+      </form>
+    </section>
+
+    <section class="pf-pane" data-pane="password" aria-labelledby="h-password">
+      <h2 id="h-password">Change password</h2>
+      <p class="pf-sub">At least 8 characters. You'll stay signed in.</p>
+      {{ error('password') }}
+      <form method="post" class="pf-form" novalidate>
+        <input type="hidden" name="section" value="password">
+        {{ field('current', 'Current password', 'password', type='password', autocomplete='current-password') }}
+        {{ field('new', 'New password', 'password', type='password', autocomplete='new-password', extra='minlength="8"') }}
+        {{ field('confirm', 'Confirm new password', 'password', type='password', autocomplete='new-password', extra='minlength="8"') }}
+        <button class="pf-save" type="submit">Change password</button>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- photo editor: drag to position, slider to zoom; saved as a 400x400 JPEG -->
+<dialog class="item-dialog pf-editor" id="pf-editor" aria-labelledby="pf-editor-title">
+  <div class="id-card pf-editor-card">
+    <button type="button" class="id-close" aria-label="Close" data-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <h2 id="pf-editor-title">Edit your photo</h2>
+    <p class="pf-editor-sub">Drag to move it, use the slider to zoom.</p>
+    <div class="pf-crop" id="pf-crop"><canvas id="pf-canvas" width="560" height="560"></canvas></div>
+    <label class="pf-zoom"><span>Zoom</span><input type="range" id="pf-zoom" min="1" max="4" step="0.01" value="1"></label>
+    <p class="login-error pf-error" id="pf-photo-error" role="alert" hidden></p>
+    <div class="pf-editor-actions">
+      <button type="button" class="pf-link" id="pf-choose">Choose another</button>
+      <button type="button" class="pf-save" id="pf-save-photo">Save photo</button>
+    </div>
+  </div>
+</dialog>
+
+{% if notice %}<div class="pf-toast" id="pf-toast" role="status">{{ notice }}</div>{% endif %}
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='profile.js') }}"></script>{% endblock %}

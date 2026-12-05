@@ -1,0 +1,94 @@
+{
+  "id": "menu-caramel-frappé",
+  "benefits": [
+    {
+      "title": "Thick and icy",
+      "text": "Espresso blended with milk and ice until thick, so it's more like a coffee milkshake."
+    },
+    {
+      "title": "House caramel",
+      "text": "Made with our own caramel sauce, topped with whipped cream and a caramel drizzle."
+    },
+    {
+      "title": "The big one",
+      "text": "Our largest drink at 400 ml."
+    }
+  ],
+  "ingredients": [
+    "Espresso (100% arabica)",
+    "Milk",
+    "Ice",
+    "House caramel sauce",
+    "Whipped cream"
+  ],
+  "ingredients_note": "Contains dairy and sugar. Vegetarian.",
+  "facts": [
+    {
+      "label": "Size",
+      "value": "Our largest, 400 ml"
+    },
+    {
+      "label": "Sweetness",
+      "value": "Sweet (caramel)"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Blend",
+      "text": "Espresso, milk, ice and caramel are blended until thick and smooth."
+    },
+    {
+      "title": "Top it",
+      "text": "We add a swirl of whipped cream."
+    },
+    {
+      "title": "Drizzle",
+      "text": "Finished with a caramel drizzle."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does it have coffee in it?",
+      "a": "Yes, a shot of espresso is blended in, so it does have caffeine."
+    },
+    {
+      "q": "Can I skip the whipped cream?",
+      "a": "Yes, just ask."
+    },
+    {
+      "q": "Will it melt on the way?",
+      "a": "It's delivered in a few minutes, so it arrives thick. Stir it once before drinking."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Ira P.",
+      "city": "Pune",
+      "stars": 5,
+      "date": "2026-11-28",
+      "text": "Thick, creamy and that caramel is amazing."
+    },
+    {
+      "name": "Aman G.",
+      "city": "Delhi",
+      "stars": 4,
+      "date": "2026-11-15",
+      "text": "Delicious treat. Very sweet, so I share it."
+    },
+    {
+      "name": "Shreya B.",
+      "city": "Kolkata",
+      "stars": 5,
+      "date": "2026-11-01",
+      "text": "Better than any frappé chain. Arrived thick and cold."
+    },
+    {
+      "name": "Dhruv A.",
+      "city": "Noida",
+      "stars": 4,
+      "date": "2026-10-18",
+      "text": "Great taste, would love a less sweet option."
+    }
+  ]
+}

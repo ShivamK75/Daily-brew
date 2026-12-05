@@ -1,0 +1,43 @@
+{
+  "slug": "hazelnut-cold-brew",
+  "name": "Daily Brew Hazelnut Cold Brew",
+  "pack": "200 ml × 6 pack",
+  "tagline": "Our classic cold brew with a nutty, toasty finish.",
+  "price": 600,
+  "mrp": null,
+  "image": {
+    "src": "img/products/hazelnut-cold-brew.jpg",
+    "alt": "Milk being poured into a tall glass of Daily Brew hazelnut iced coffee",
+    "focus": "48% 50%"
+  },
+  "highlights": ["Natural hazelnut flavour", "No added sugar", "Dairy-free"],
+  "benefits": [
+    {"title": "Dessert-like, without the sugar", "text": "Natural hazelnut flavour gives a sweet, toasty aroma, but there is no added sugar in the bottle."},
+    {"title": "Made for milk", "text": "The nutty notes really open up with cold milk. It makes the easiest hazelnut latte you'll ever make."},
+    {"title": "Same slow steep", "text": "The same 16-hour cold steep and 100% Chikmagalur arabica as our Classic Cold Brew."}
+  ],
+  "ingredients": ["Filtered water", "100% arabica coffee (medium roast, Chikmagalur)", "Natural hazelnut flavour"],
+  "ingredients_note": "No added sugar, no preservatives, no dairy. Vegan.",
+  "facts": [
+    {"label": "Caffeine", "value": "About 150 mg per 200 ml bottle"},
+    {"label": "Shelf life", "value": "60 days unopened, in the fridge"},
+    {"label": "After opening", "value": "Finish within 7 days"},
+    {"label": "Storage", "value": "Refrigerate at 2–6°C. Do not freeze."}
+  ],
+  "how_to_serve": [
+    {"title": "Hazelnut latte", "text": "Pour half a glass, top up with cold milk and stir. Add ice if you like it extra cold."},
+    {"title": "Straight over ice", "text": "Shake well and pour over ice for a lighter, nutty black coffee."},
+    {"title": "Affogato-style", "text": "Pour a little over a scoop of vanilla ice cream for a quick dessert."}
+  ],
+  "faqs": [
+    {"q": "Does it contain nuts or sugar?", "a": "It contains natural hazelnut flavour and no added sugar. If you have a nut allergy, please check with your doctor before trying it."},
+    {"q": "Is it dairy-free?", "a": "Yes. The bottle has only filtered water, arabica coffee and natural hazelnut flavour. Add any milk you like."},
+    {"q": "How long does a bottle last?", "a": "60 days unopened in the fridge (see the best-before date on the cap). Once opened, finish it within 7 days."},
+    {"q": "How strong is it?", "a": "About 150 mg caffeine per 200 ml bottle, the same as our Classic Cold Brew."}
+  ],
+  "reviews": [
+    {"name": "Priya S.", "city": "Pune", "stars": 5, "date": "2026-11-18", "text": "The Hazelnut Cold Brew is my new morning ritual. Not too sweet, really smooth."},
+    {"name": "Rahul D.", "city": "Mumbai", "stars": 4, "date": "2026-11-05", "text": "Lovely with oat milk. I wish it came in a 12-pack."},
+    {"name": "Ananya B.", "city": "Kolkata", "stars": 5, "date": "2026-10-27", "text": "Tastes like a café hazelnut latte once you add milk, without the syrup overload."}
+  ]
+}

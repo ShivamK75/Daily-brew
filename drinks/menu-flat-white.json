@@ -1,0 +1,91 @@
+{
+  "id": "menu-flat-white",
+  "benefits": [
+    {
+      "title": "Sweeter, shorter shots",
+      "text": "Made with a double ristretto: a shorter shot that's sweeter and less bitter than a regular espresso."
+    },
+    {
+      "title": "More coffee, less milk",
+      "text": "A smaller cup with only a thin layer of microfoam, so the coffee taste comes through clearly."
+    },
+    {
+      "title": "Silky texture",
+      "text": "The milk is steamed to a glossy, paint-like finish with no big bubbles."
+    }
+  ],
+  "ingredients": [
+    "Double ristretto of 100% arabica espresso",
+    "Steamed milk with a thin layer of microfoam"
+  ],
+  "ingredients_note": "Contains dairy (oat milk on request). Vegetarian.",
+  "facts": [
+    {
+      "label": "Shots",
+      "value": "Double ristretto"
+    },
+    {
+      "label": "Milk",
+      "value": "Dairy, or oat on request"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Pull a ristretto",
+      "text": "We pull a short, concentrated double shot."
+    },
+    {
+      "title": "Silky milk",
+      "text": "Milk is steamed with only a little air for a velvety texture."
+    },
+    {
+      "title": "Thin top",
+      "text": "Poured to leave just a thin layer of foam."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is it stronger than a latte?",
+      "a": "It tastes stronger because there's less milk, though it uses the same two shots."
+    },
+    {
+      "q": "What is a ristretto?",
+      "a": "A shorter espresso shot made with less water. It's sweeter and more intense."
+    },
+    {
+      "q": "Can I have it with oat milk?",
+      "a": "Yes, just ask."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Ishaan M.",
+      "city": "Delhi",
+      "stars": 5,
+      "date": "2026-11-25",
+      "text": "Finally a real flat white in India. Balanced and smooth."
+    },
+    {
+      "name": "Leela S.",
+      "city": "Chennai",
+      "stars": 5,
+      "date": "2026-11-11",
+      "text": "Silky milk and you can actually taste the coffee. Love it."
+    },
+    {
+      "name": "Harsh D.",
+      "city": "Surat",
+      "stars": 4,
+      "date": "2026-11-01",
+      "text": "Great drink, slightly small for the price but worth it."
+    },
+    {
+      "name": "Elena D.",
+      "city": "Goa",
+      "stars": 5,
+      "date": "2026-10-19",
+      "text": "Tastes like the flat whites back home in Melbourne."
+    }
+  ]
+}

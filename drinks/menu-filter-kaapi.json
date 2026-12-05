@@ -1,0 +1,92 @@
+{
+  "id": "menu-filter-kaapi",
+  "benefits": [
+    {
+      "title": "The South Indian classic",
+      "text": "A strong coffee-chicory decoction brewed in a brass filter, the way it's made at home in Tamil Nadu and Karnataka."
+    },
+    {
+      "title": "Frothy and sweet",
+      "text": "Mixed with hot milk and a little sugar, then poured between tumbler and dabarah until it foams."
+    },
+    {
+      "title": "Served the traditional way",
+      "text": "Comes in a steel tumbler and dabarah, just like at home."
+    }
+  ],
+  "ingredients": [
+    "Coffee-chicory decoction",
+    "Hot milk",
+    "A little sugar"
+  ],
+  "ingredients_note": "Contains dairy and a little sugar (ask for it without). Vegetarian.",
+  "facts": [
+    {
+      "label": "Brew",
+      "value": "Brass filter decoction with chicory"
+    },
+    {
+      "label": "Sweetness",
+      "value": "Lightly sweetened"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Brew the decoction",
+      "text": "Coffee and chicory drip slowly through a brass filter."
+    },
+    {
+      "title": "Mix with milk",
+      "text": "The decoction is mixed with hot milk and a little sugar."
+    },
+    {
+      "title": "Pour and froth",
+      "text": "We pour it back and forth between tumbler and dabarah until it's frothy."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is chicory?",
+      "a": "A roasted root traditionally blended with coffee in South India. It adds body and a slightly caramel taste."
+    },
+    {
+      "q": "Can I get it without sugar?",
+      "a": "Yes, just ask."
+    },
+    {
+      "q": "Is it strong?",
+      "a": "Yes. The decoction is strong, but the milk makes it smooth."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Lakshmi V.",
+      "city": "Chennai",
+      "stars": 5,
+      "date": "2026-11-26",
+      "text": "Tastes exactly like my grandmother's kaapi. Frothy and strong."
+    },
+    {
+      "name": "Suresh N.",
+      "city": "Bengaluru",
+      "stars": 5,
+      "date": "2026-11-13",
+      "text": "Authentic filter coffee, served in a dabarah. Brilliant."
+    },
+    {
+      "name": "Neha C.",
+      "city": "Delhi",
+      "stars": 4,
+      "date": "2026-10-31",
+      "text": "My first filter kaapi and I loved it. A little sweet for me, next time less sugar."
+    },
+    {
+      "name": "Arvind R.",
+      "city": "Coimbatore",
+      "stars": 5,
+      "date": "2026-10-17",
+      "text": "Perfect decoction strength. Reminds me of home."
+    }
+  ]
+}

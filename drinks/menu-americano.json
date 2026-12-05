@@ -1,0 +1,91 @@
+{
+  "id": "menu-americano",
+  "benefits": [
+    {
+      "title": "Long and gentle",
+      "text": "The same chocolate-and-hazelnut notes as our espresso, opened up with hot water into a full cup you can sip slowly."
+    },
+    {
+      "title": "Black coffee, done right",
+      "text": "Water goes in after the shots, so the crema stays on top and the taste stays clean."
+    },
+    {
+      "title": "Your way",
+      "text": "Drink it black or ask for milk on the side."
+    }
+  ],
+  "ingredients": [
+    "Double shot of 100% arabica espresso",
+    "Hot filtered water"
+  ],
+  "ingredients_note": "No milk, no sugar. Vegan. Milk on the side if you like.",
+  "facts": [
+    {
+      "label": "Shots",
+      "value": "Double"
+    },
+    {
+      "label": "Milk",
+      "value": "On the side, on request"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Pull the shots",
+      "text": "Two shots of espresso are pulled fresh."
+    },
+    {
+      "title": "Top with hot water",
+      "text": "Hot water is added to make a 240 ml cup."
+    },
+    {
+      "title": "Milk if you want it",
+      "text": "We send milk on the side so you can add as much as you like."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How is it different from filter coffee?",
+      "a": "It's made from espresso shots, so it's cleaner and brighter, with no chicory and no milk unless you add it."
+    },
+    {
+      "q": "Can I get it bigger?",
+      "a": "It comes in one 240 ml size right now."
+    },
+    {
+      "q": "Is it vegan?",
+      "a": "Yes, as long as you don't add dairy milk."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Ananya G.",
+      "city": "Delhi",
+      "stars": 5,
+      "date": "2026-11-22",
+      "text": "Smooth and not watery at all. My go-to black coffee."
+    },
+    {
+      "name": "Imran Q.",
+      "city": "Hyderabad",
+      "stars": 4,
+      "date": "2026-11-08",
+      "text": "Good everyday cup. A splash of milk makes it perfect."
+    },
+    {
+      "name": "Kavya N.",
+      "city": "Mysuru",
+      "stars": 5,
+      "date": "2026-10-26",
+      "text": "Clean taste, no bitterness. Arrives hot."
+    },
+    {
+      "name": "Rekha I.",
+      "city": "Bhopal",
+      "stars": 3,
+      "date": "2026-10-11",
+      "text": "Decent cup, but I prefer something stronger. Good with milk."
+    }
+  ]
+}

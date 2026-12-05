@@ -1,0 +1,90 @@
+{
+  "id": "menu-espresso",
+  "benefits": [
+    {
+      "title": "Pure coffee, nothing else",
+      "text": "Just two shots of our medium-roast arabica. It's the cleanest way to taste what the beans are really like."
+    },
+    {
+      "title": "Thick, golden crema",
+      "text": "Pulled for 28 seconds at the right pressure, so every cup has a dense hazelnut-coloured crema on top."
+    },
+    {
+      "title": "A quick lift",
+      "text": "Small enough to finish in three sips, strong enough to carry you through the afternoon."
+    }
+  ],
+  "ingredients": [
+    "Double shot of 100% arabica espresso (medium roast, Chikmagalur)"
+  ],
+  "ingredients_note": "No milk, no sugar. Vegan. Served with a glass of water.",
+  "facts": [
+    {
+      "label": "Shots",
+      "value": "Double"
+    },
+    {
+      "label": "Extraction",
+      "value": "About 28 seconds"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Ground fresh",
+      "text": "We grind the beans just before brewing so the aromas don't fade."
+    },
+    {
+      "title": "Pulled to order",
+      "text": "A double shot is pulled for about 28 seconds into a warmed cup."
+    },
+    {
+      "title": "Served with water",
+      "text": "A glass of water comes alongside to clear your palate."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is a double shot strong?",
+      "a": "Yes. It's our most concentrated drink, though the small size means it isn't more caffeine than a large milky coffee made with the same two shots."
+    },
+    {
+      "q": "Can I get it sweetened?",
+      "a": "Sure. Ask for sugar or jaggery on the side."
+    },
+    {
+      "q": "Is it vegan?",
+      "a": "Yes. It's just coffee and water."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Rohan S.",
+      "city": "Mumbai",
+      "stars": 5,
+      "date": "2026-11-20",
+      "text": "Proper crema, no burnt taste. Best espresso I've had outside Italy."
+    },
+    {
+      "name": "Meera J.",
+      "city": "Chennai",
+      "stars": 4,
+      "date": "2026-11-03",
+      "text": "Strong and chocolatey. I'd like it a touch hotter, but the flavour is excellent."
+    },
+    {
+      "name": "Dev A.",
+      "city": "Bengaluru",
+      "stars": 5,
+      "date": "2026-10-18",
+      "text": "My 4 pm ritual. Short, intense and always consistent."
+    },
+    {
+      "name": "Gautam P.",
+      "city": "Nagpur",
+      "stars": 5,
+      "date": "2026-10-05",
+      "text": "Short, strong and smooth. Exactly what I want after lunch."
+    }
+  ]
+}

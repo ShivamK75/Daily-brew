@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+
+<!-- HERO: title drops in, copy slides from the left, cups fly in from the top-right -->
+<section class="hero">
+  <div class="hero-copy">
+    {% if session.user %}{% set greet = session.pop('greet', None) %}
+    <p class="hero-welcome intro-left">{{ 'Welcome' if greet == 'new' else 'Welcome back' }}, <b>{{ session.user.name.split()[0] }}</b></p>
+    {% endif %}
+    <h1 class="hero-title intro-drop">Daily Brew</h1>
+    <p class="hero-tag intro-left" style="--d:.12s">Where every sip starts slow and smooth.</p>
+    <p class="hero-body intro-left" style="--d:.22s">At Daily Brew, we steep 100% arabica for up to 16 hours to make cold brew that is smooth, bold and never bitter. Beans and instant coffee too, delivered across India.</p>
+    <a class="btn-cream intro-left" style="--d:.32s" href="{{ url_for('shop') }}">Explore</a>
+  </div>
+  <div class="hero-art intro-fly">
+    <img class="hero-img" src="{{ url_for('static', filename='img/hero-cups.webp') }}" width="820" height="796"
+         alt="Three takeaway coffee cups with coffee splashing out of the front cup">
+    {# small coffee droplets that drift around the cups #}
+    {% for d in [(8, 22, 10), (88, 14, 8), (94, 40, 12), (4, 55, 7), (70, 4, 6), (18, 6, 5)] %}
+    <span class="drop" style="--x:{{ d[0] }}%; --y:{{ d[1] }}%; --s:{{ d[2] }}px; --i:{{ loop.index0 }}" aria-hidden="true"></span>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- BEST SELLER: photos appear, then the orange cards rise up behind them -->
+<section class="best" id="menu">
+  <h2 class="section-title" data-anim="fade-down">Best Seller</h2>
+  {% set products = [
+      {"name": "Classic Cold Brew", "price": "540", "mrp": "600", "desc": "200 ml × 6. Arabica, water, nothing else. About 150 mg caffeine a bottle.",
+       "img": "classic-cold-brew.jpg", "alt": "A glass of cold brew with cream swirling through it", "focus": "50% 62%", "slug": "classic-cold-brew"},
+      {"name": "Hazelnut Cold Brew", "price": "600", "mrp": None, "desc": "200 ml × 6. Our classic with natural hazelnut flavour. No dairy.",
+       "img": "hazelnut-cold-brew.jpg", "alt": "Milk being poured into a tall glass of iced coffee", "focus": "48% 50%", "slug": "hazelnut-cold-brew"},
+      {"name": "Arabica Beans", "price": "399", "mrp": None, "desc": "250 g, medium roast from Chikmagalur. Grind coarse for cold brew.",
+       "img": "arabica-beans.jpg", "alt": "Roasted coffee beans on a wooden table", "focus": "40% 60%"},
+      {"name": "Instant Coffee", "price": "249", "mrp": None, "desc": "100 g jar. One teaspoon in hot water, or iced with cold milk.",
+       "img": "instant-coffee.jpg", "alt": "A jar of instant coffee next to a cup with coffee splashing", "focus": "55% 55%"},
+  ] %}
+  <div class="product-row" data-anim="cards">
+    {% for p in products %}
+    <article class="product" style="--i:{{ loop.index0 }}">
+      <div class="product-img">
+        <img src="{{ url_for('static', filename='img/products/' ~ p.img) }}" alt="{{ p.alt }}" loading="lazy" style="object-position: {{ p.focus }}">
+      </div>
+      <div class="product-card">
+        <p class="price">₹{{ p.price }}{% if p.mrp %} <s>₹{{ p.mrp }}</s>{% endif %}</p>
+        <h3>{% if p.slug %}<a class="product-link" href="{{ url_for('product', slug=p.slug) }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+        <p class="desc">{{ p.desc }}</p>
+        <button class="btn-cream sm add-cart" type="button" data-id="{{ p.img.rsplit('.', 1)[0] }}" data-name="{{ p.name }}"
+                data-price="{{ p.price }}" data-img="{{ url_for('static', filename='img/products/' ~ p.img) }}">
+          <span class="add-label">Add to cart</span><span class="added-label" aria-hidden="true">Added ✓</span>
+        </button>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ABOUT: panel rises in -->
+<section class="about" id="about" data-anim="rise">
+  <div class="about-art"><img class="about-img" src="{{ url_for('static', filename='img/about-shake.webp') }}" width="736" height="946" alt="A cookies-and-cream coffee shake splashing out of its cup, with cookies flying" loading="lazy"></div>
+  <div class="about-copy">
+    <h2><span>Daily Brew</span> your go-to for smooth coffee at home, minus the café queue.</h2>
+    <p>Whether it's a 7 am bottle from the fridge, a slow weekend French press, or a quick instant cup between meetings, Daily Brew makes good coffee easy. Ask Brew Buddy anything about brewing, storage or your order, any time.</p>
+    <div class="about-stats">
+      <div><b class="count" data-to="16">0</b><small>hours of slow cold steeping</small></div>
+      <div><b class="count" data-to="150">0</b><small>mg caffeine in every bottle</small></div>
+      <div><b class="count" data-to="100">0</b><small>% arabica from Chikmagalur</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS: iced coffee rises, notes slide in from both sides, brush labels sweep, heart pops -->
+<section class="reviews" data-anim="reviews">
+  <div class="reviews-cup"><img src="{{ url_for('static', filename='img/iced-coffee.png') }}" alt="A tall glass of iced coffee topped with whipped cream and caramel" loading="lazy"></div>
+
+  <span class="brush b1">Brew-tiful mornings start with coffee.</span>
+  <span class="brush b2">Life begins after cold brew.</span>
+  <span class="brush b3">Stressed, blessed and coffee obsessed.</span>
+  <span class="heart" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 6h32a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H22l-10 8v-8H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#b31f2a"/><path d="M24 31s-9-5.5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-9 11-9 11z" fill="#fff"/></svg></span>
+
+  {# 12 reviews, shown 4 at a time; static/reviews.js swaps in the next 4 every few seconds #}
+  {% set reviews = [
+      {"name": "Karan M.", "city": "Delhi", "stars": 5, "text": "This cold brew is so smooth I've stopped going to the café. Haha!"},
+      {"name": "Priya S.", "city": "Pune", "stars": 5, "text": "The Hazelnut Cold Brew is my new morning ritual. Not too sweet, really rich. Support even sorted out a leaking bottle with one WhatsApp message."},
+      {"name": "Ananya R.", "city": "Bengaluru", "stars": 4, "text": "You can actually taste the quality. I tried the beans in a French press with a coarse grind like Brew Buddy suggested and it was perfect."},
+      {"name": "Rohit K.", "city": "Mumbai", "stars": 4, "text": "So creamy with milk. This is my new happy place."},
+      {"name": "Meera J.", "city": "Jaipur", "stars": 5, "text": "Ordered the Arabica beans on a whim. The whole kitchen smells like a coffee shop now and my dad keeps asking for 'that new coffee'."},
+      {"name": "Arjun P.", "city": "Hyderabad", "stars": 5, "text": "Two bottles in the office fridge and the 3 pm slump is gone."},
+      {"name": "Sneha T.", "city": "Kochi", "stars": 4, "text": "The instant coffee is better than it has any right to be. One spoon, cold milk, ice. Done in a minute before my train."},
+      {"name": "Vikram D.", "city": "Chennai", "stars": 5, "text": "I asked the chatbot how long an opened bottle lasts and got a straight answer, not a sales pitch. Respect."},
+      {"name": "Ishita B.", "city": "Kolkata", "stars": 5, "text": "Gifted the Classic Cold Brew pack to my sister. She has already reordered twice. Bold, never bitter."},
+      {"name": "Nikhil G.", "city": "Ahmedabad", "stars": 4, "text": "Strong enough to wake me up, smooth enough to drink black. I'd like a bigger bottle size."},
+      {"name": "Farah A.", "city": "Lucknow", "stars": 5, "text": "Hazelnut over ice with a splash of oat milk. That's the review."},
+      {"name": "Dev S.", "city": "Goa", "stars": 4, "text": "My order was stuck for a day, but support checked it, told me exactly where it was, and it arrived the next morning."},
+  ] %}
+  {% for r in reviews[:4] %}
+  <figure class="review r{{ loop.index }}" aria-live="polite">
+    <div class="review-inner">
+      <figcaption>
+        <span class="r-avatar">{{ r.name[0] }}</span><span class="r-name">{{ r.name }} <small>{{ r.city }}</small></span>
+        <span class="stars" aria-label="{{ r.stars }} out of 5">{% for s in range(5) %}<i class="{{ 'on' if s < r.stars }}">★</i>{% endfor %}</span>
+      </figcaption>
+      <blockquote>{{ r.text }}</blockquote>
+    </div>
+  </figure>
+  {% endfor %}
+  <div class="review-dots" role="tablist" aria-label="More reviews">
+    {% for g in range((reviews|length) // 4) %}<button type="button" class="{{ 'on' if loop.first }}" aria-label="Show reviews {{ g * 4 + 1 }} to {{ g * 4 + 4 }}" data-group="{{ g }}"></button>{% endfor %}
+  </div>
+  <script type="application/json" id="review-pool">{{ reviews|tojson }}</script>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='reviews.js') }}"></script>{% endblock %}

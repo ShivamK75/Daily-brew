@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode == 'signup' else 'Sign in' }}{% endblock %}
+{% block body_class %}page-login{% endblock %}
+
+{% macro email_field(value, i) %}
+<label class="field" style="--i:{{ i }}">
+  <input type="email" name="email" value="{{ value }}" placeholder=" " autocomplete="email" required maxlength="254">
+  <span>Email</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+</label>
+{% endmacro %}
+
+{% macro password_field(autocomplete, i, minlength=None) %}
+<label class="field" style="--i:{{ i }}">
+  <input type="password" name="password" placeholder=" " autocomplete="{{ autocomplete }}" required {% if minlength %}minlength="{{ minlength }}" data-min="{{ minlength }}"{% endif %}>
+  <span>Password</span>
+  <button type="button" class="pass-toggle" aria-label="Show password" aria-pressed="false">
+    <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    <svg class="eye-shut" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.6 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+</label>
+{% endmacro %}
+
+{% macro submit(label, i) %}
+<button class="login-btn" type="submit" style="--i:{{ i }}">
+  <span class="lb-text">{{ label }}</span>
+  <svg class="lb-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="lb-spin" aria-hidden="true"></span>
+</button>
+{% endmacro %}
+
+{% block content %}
+<section class="login-wrap">
+  <div class="login-card mode-{{ mode }}{% if error %} has-error{% endif %}" id="auth-card">
+
+    <!-- left: brand side with a looping pour video (muted, no controls; poster shows until it plays) -->
+    <div class="login-art" aria-hidden="true">
+      <video class="login-video" autoplay muted loop playsinline preload="auto"
+             poster="{{ url_for('static', filename='video/login-pour-poster.jpg') }}">
+        <source src="{{ url_for('static', filename='video/login-pour.mp4') }}" type="video/mp4">
+      </video>
+      <div class="login-art-copy">
+        <span class="brush">Brew-tiful mornings start here.</span>
+      </div>
+    </div>
+
+    <!-- right: sign in / create account -->
+    <div class="login-form-side">
+      <div class="auth-tabs" role="tablist" aria-label="Sign in or create an account">
+        <span class="auth-pill" aria-hidden="true"></span>
+        <button type="button" role="tab" class="auth-tab" data-mode="login" aria-selected="{{ 'true' if mode == 'login' else 'false' }}">Sign in</button>
+        <button type="button" role="tab" class="auth-tab" data-mode="signup" aria-selected="{{ 'true' if mode == 'signup' else 'false' }}">Create account</button>
+      </div>
+
+      <!-- sign in -->
+      <div class="auth-pane" data-pane="login" {% if mode != 'login' %}hidden{% endif %}>
+        <h1 class="login-title">Welcome back</h1>
+        <p class="login-sub">{% if next.startswith('/checkout') %}Sign in to check out. Your cart is saved.{% else %}Sign in with the email you signed up with.{% endif %}</p>
+        {% if error and mode == 'login' %}<p class="login-error" role="alert">{{ error }}</p>{% endif %}
+        <form class="login-form" method="post" action="{{ url_for('login') }}" novalidate>
+          <input type="hidden" name="next" value="{{ next }}">
+          {{ email_field(form.email if mode == 'login' else '', 0) }}
+          {{ password_field('current-password', 1) }}
+          <div class="login-row" style="--i:2">
+            <label class="check"><input type="checkbox" name="remember" checked><i></i>Keep me signed in</label>
+          </div>
+          {{ submit('Sign in', 3) }}
+        </form>
+        <p class="auth-switch">New to Daily Brew? <a href="{{ url_for('login', mode='signup', next=next or None) }}" data-go="signup">Create an account</a></p>
+      </div>
+
+      <!-- create account -->
+      <div class="auth-pane" data-pane="signup" {% if mode != 'signup' %}hidden{% endif %}>
+        <h1 class="login-title">Create account</h1>
+        <p class="login-sub">{% if next.startswith('/checkout') %}Create an account to check out. Your cart is saved.{% else %}Use any email you own, like your Gmail. It takes ten seconds.{% endif %}</p>
+        {% if error and mode == 'signup' %}<p class="login-error" role="alert">{{ error }}</p>{% endif %}
+        <form class="login-form" method="post" action="{{ url_for('signup') }}" novalidate>
+          <input type="hidden" name="next" value="{{ next }}">
+          <label class="field" style="--i:0">
+            <input type="text" name="name" value="{{ form.name if mode == 'signup' else '' }}" placeholder=" " autocomplete="name" required maxlength="60">
+            <span>Your name</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </label>
+          {{ email_field(form.email if mode == 'signup' else '', 1) }}
+          {{ password_field('new-password', 2, 8) }}
+          <div class="pass-meter" style="--i:3" aria-hidden="true"><i></i><i></i><i></i><span>At least 8 characters</span></div>
+          {{ submit('Create account', 4) }}
+        </form>
+        <p class="auth-switch">Already have an account? <a href="{{ url_for('login', next=next or None) }}" data-go="login">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  const card = document.getElementById('auth-card');
+  const tabs = [...card.querySelectorAll('.auth-tab')];
+  const pill = card.querySelector('.auth-pill');
+  const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
+  // ---- tabs: slide the pill, swap panes without a reload ----
+  function placePill(animate) {
+    const on = tabs.find(t => t.getAttribute('aria-selected') === 'true');
+    pill.style.transition = animate ? '' : 'none';
+    pill.style.width = on.offsetWidth + 'px';
+    pill.style.transform = `translateX(${on.offsetLeft - 4}px)`;
+  }
+  function setMode(mode) {
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.mode === mode));
+    card.classList.remove('mode-login', 'mode-signup', 'has-error');
+    card.classList.add('mode-' + mode);
+    card.querySelectorAll('.auth-pane').forEach(p => {
+      const show = p.dataset.pane === mode;
+      p.hidden = !show;
+      if (show) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); p.querySelector('input:not([type=hidden])').focus(); }
+    });
+    card.querySelectorAll('.login-error').forEach(e => e.remove());
+    document.title = (mode === 'signup' ? 'Create account' : 'Sign in') + ' · Daily Brew';
+    const url = new URL(location); mode === 'signup' ? url.searchParams.set('mode', 'signup') : url.searchParams.delete('mode');
+    history.replaceState(null, '', url);
+    placePill(true);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => setMode(t.dataset.mode)));
+  card.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); setMode(a.dataset.go); }));
+  placePill(false);
+  addEventListener('resize', () => placePill(false));
+  document.fonts && document.fonts.ready.then(() => placePill(false));
+
+  // ---- show / hide password ----
+  card.querySelectorAll('.pass-toggle').forEach(toggle => toggle.addEventListener('click', () => {
+    const pass = toggle.closest('.field').querySelector('input');
+    const show = pass.type === 'password';
+    pass.type = show ? 'text' : 'password';
+    toggle.setAttribute('aria-pressed', show);
+    toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    toggle.classList.toggle('on', show);
+    pass.focus();
+  }));
+
+  // ---- password strength meter (sign-up only) ----
+  const meter = card.querySelector('.pass-meter');
+  const newPass = card.querySelector('[data-pane=signup] input[name=password]');
+  newPass.addEventListener('input', () => {
+    const v = newPass.value;
+    const score = v.length < 8 ? (v ? 1 : 0) : 1 + (/[A-Z]/.test(v) && /[a-z]/.test(v)) + (/\d|[^A-Za-z]/.test(v) && v.length >= 10);
+    meter.dataset.score = score;
+    meter.querySelector('span').textContent = v.length < 8 ? `At least 8 characters (${v.length}/8)` : ['', 'Okay', 'Good', 'Strong'][score];
+  });
+
+  // ---- client checks first, so mistakes shake the card instead of round-tripping ----
+  card.querySelectorAll('.login-form').forEach(form => {
+    form.addEventListener('submit', e => {
+      let ok = true;
+      form.querySelectorAll('.field input').forEach(i => {
+        const v = i.value.trim();
+        const bad = !v || (i.type === 'email' && !EMAIL.test(v)) || (i.dataset.min && i.value.length < +i.dataset.min);
+        i.closest('.field').classList.toggle('bad', !!bad);
+        if (bad) ok = false;
+      });
+      if (!ok) {
+        e.preventDefault();
+        card.classList.remove('shake', 'has-error'); void card.offsetWidth; card.classList.add('shake');
+        form.querySelector('.field.bad input').focus();
+        return;
+      }
+      form.querySelector('.login-btn').classList.add('loading');
+    });
+    form.querySelectorAll('.field input').forEach(i => i.addEventListener('input', () => i.closest('.field').classList.remove('bad')));
+  });
+
+  // focus the first empty field of the visible pane
+  const pane = card.querySelector('.auth-pane:not([hidden])');
+  const first = [...pane.querySelectorAll('.field input')].find(i => !i.value) || pane.querySelector('.field input');
+  first.focus();
+
+  // reduced motion: keep the still poster instead of the looping video
+  const vid = card.querySelector('.login-video');
+  if (vid && matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause(); }
+})();
+</script>
+{% endblock %}

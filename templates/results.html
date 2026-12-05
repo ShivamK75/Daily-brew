@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<section class="sub-head">
+  <h1 class="sub-title intro-drop">Brew Buddy Results</h1>
+  <div class="tabbar intro-left" style="--d:.1s">
+    <nav class="tabs"><a href="#summary" class="on">Summary</a><a href="#answers">Answers</a></nav>
+  </div>
+</section>
+
+{% if not summary %}
+  <section class="panel" data-anim="rise"><p>No results yet. Run <code>python run_eval.py</code>, then score the answers in <code>eval/scores.csv</code>.</p></section>
+{% else %}
+<section class="panel" id="summary" data-anim="rise">
+  <h2 class="panel-title">Baseline vs. mine</h2>
+  <div class="table-wrap">
+    <table class="tbl stack">
+      <thead><tr><th>Version</th><th>Avg input tokens</th><th>Avg output tokens</th><th>Est. cost / 1,000 questions (₹)</th><th>Avg latency (s)</th><th>Good answers (/15)</th><th>LLM calls</th></tr></thead>
+      <tbody>
+      {% for s in summary %}
+        <tr><td><span class="tag {{ s.version }}">{{ s.version }}</span></td>
+          <td>{{ '%.0f'|format(s.avg_in) }}</td><td>{{ '%.0f'|format(s.avg_out) }}</td>
+          <td><b>{{ '%.2f'|format(s.cost_per_1000) }}</b></td><td>{{ '%.2f'|format(s.avg_latency) }}</td>
+          <td>{{ s.good if s.good is not none else 'not scored' }}</td><td>{{ s.llm_calls }} / {{ s.n }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="answers" class="qa-list">
+  {% for row in per_q %}
+  <article class="panel qa" data-anim="rise">
+    <header><span class="qnum">{{ row.id }}</span><h3>{{ row.question }}</h3></header>
+    <div class="qa-cols">
+      {% for v in ['baseline', 'mine'] %}{% set r = row[v] %}{% set good = row[v ~ '_good'] %}
+      <div class="qa-col">
+        <div class="qa-top"><span class="tag {{ v }}">{{ v }}</span>
+          <span class="mark {{ 'good' if good == 'Y' else ('bad' if good == 'N' else '') }}">{{ '✓ good' if good == 'Y' else ('✗ bad' if good == 'N' else 'not scored') }}</span></div>
+        <p>{{ r.answer }}</p>
+        <div class="meta"><span>{{ r.route }}</span>{% if r.kb_ids %}<span>KB: {{ r.kb_ids|join(', ') }}</span>{% endif %}
+          <span>{{ r.input_tokens }} in / {{ r.output_tokens }} out</span><span>{{ r.latency_s }}s</span></div>
+      </div>
+      {% endfor %}
+    </div>
+    {% if row.notes %}<p class="muted small">Note: {{ row.notes }}</p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,92 @@
+{
+  "id": "menu-iced-americano",
+  "benefits": [
+    {
+      "title": "Clean and bright",
+      "text": "Espresso over ice and chilled water: crisp, refreshing and light."
+    },
+    {
+      "title": "Zero sugar, zero milk",
+      "text": "As light as a coffee gets, unless you ask for a splash of milk or a pump of syrup."
+    },
+    {
+      "title": "Ready in minutes",
+      "text": "Pulled fresh and poured straight over ice."
+    }
+  ],
+  "ingredients": [
+    "Double shot of 100% arabica espresso",
+    "Ice",
+    "Chilled filtered water"
+  ],
+  "ingredients_note": "No milk, no sugar. Vegan. Milk or syrup on request.",
+  "facts": [
+    {
+      "label": "Shots",
+      "value": "Double"
+    },
+    {
+      "label": "Add-ons",
+      "value": "Splash of milk or a pump of syrup"
+    }
+  ],
+  "serve_title": "How we make it",
+  "how_to_serve": [
+    {
+      "title": "Fill with ice",
+      "text": "A 350 ml glass is filled with ice."
+    },
+    {
+      "title": "Pour the shots",
+      "text": "A fresh double shot of espresso goes over the ice."
+    },
+    {
+      "title": "Top up",
+      "text": "Finished with chilled water."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Iced Americano or cold brew?",
+      "a": "The Iced Americano is brighter and crisper; cold brew is smoother and more chocolatey."
+    },
+    {
+      "q": "Can I sweeten it?",
+      "a": "Yes, ask for a pump of syrup."
+    },
+    {
+      "q": "Is it vegan?",
+      "a": "Yes, unless you add dairy milk."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Zoya M.",
+      "city": "Delhi",
+      "stars": 5,
+      "date": "2026-11-18",
+      "text": "Crisp and refreshing. My summer favourite."
+    },
+    {
+      "name": "Pranav B.",
+      "city": "Pune",
+      "stars": 4,
+      "date": "2026-11-04",
+      "text": "Light and clean. I add a pump of syrup and it's perfect."
+    },
+    {
+      "name": "Ayesha S.",
+      "city": "Bengaluru",
+      "stars": 5,
+      "date": "2026-10-20",
+      "text": "Not watery at all, great espresso flavour."
+    },
+    {
+      "name": "Parth L.",
+      "city": "Rajkot",
+      "stars": 4,
+      "date": "2026-10-08",
+      "text": "Refreshing. A little light, I'd add an extra shot."
+    }
+  ]
+}
